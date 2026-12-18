@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Booking Multi-Unit & All-In | ngalamtrans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1014;
+      --surface: #17181c;
+      --surface-2: #1f2128;
+      --border: #2c2f3a;
+      --text: #f3f1ec;
+      --muted: #9da3b4;
+      --accent: #ffc21a;
+      --accent-dark: #14161a;
+      --danger: #ef5350;
+      --success: #4caf50;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .brand span {
+      background: var(--accent);
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 2px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .back-link:hover {
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .full { grid-column: 1 / -1; }
+
+    @media (max-width: 680px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .allin-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(255, 194, 26, 0.06);
+      border: 1px dashed rgba(255, 194, 26, 0.45);
+    }
+
+    .allin-header {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .checkbox-row span {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .unit-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .unit-subtotal {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      width: 100%;
+    }
+    .btn-outline:hover {
+      background: rgba(255, 194, 26, 0.08);
+    }
+
+    .btn-danger {
+      background: rgba(239, 83, 80, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(239, 83, 80, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-danger:hover {
+      background: rgba(239, 83, 80, 0.24);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-total {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 83, 80, 0.14);
+      border: 1px solid rgba(239, 83, 80, 0.4);
+      color: #ffb3b1;
+    }
+    .status-msg.success {
+      display: block;
+      background: rgba(76, 175, 80, 0.14);
+      border: 1px solid rgba(76, 175, 80, 0.4);
+      color: #c8f7c5;
+    }
+
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .success-code {
+      display: inline-block;
+      margin: 12px 0 18px;
+      padding: 10px 18px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent-dark);
+      background: var(--accent);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">ngalam<span>trans</span></div>
+        <div class="subtitle">Formulir Custom Booking Multi-Unit & Paket All-In (BBM)</div>
+      </div>
+      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    </header>
+
+    <form id="customBookingForm">
+      <!-- DATA PEMESAN -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">1. Data Pemesan</div>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="custName">Nama Lengkap *</label>
+            <input type="text" id="custName" required placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div>
+            <label for="custPhone">Nomor WhatsApp *</label>
+            <input type="tel" id="custPhone" required placeholder="Contoh: 081234567890" />
+          </div>
+          <div class="full">
+            <label for="custNotes">Catatan Tambahan (Opsional)</label>
+            <textarea id="custNotes" rows="2" placeholder="Permintaan khusus, jadwal penerbangan, atau instruksi penjemputan..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAFTAR UNIT -->
+      <div id="unitsContainer"></div>
+
+      <div style="margin-bottom: 18px;">
+        <button type="button" class="btn btn-outline" id="addUnitBtn">+ Tambah Unit Kendaraan Lain</button>
+      </div>
+
+      <!-- RINGKASAN BIAYA -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">3. Ringkasan Estimasi Biaya</div>
+          <span class="badge" id="fleetStatus">Memuat armada...</span>
+        </div>
+        <div class="summary-row">
+          <span>Jumlah Unit</span>
+          <strong id="sumUnits">1 Unit</strong>
+        </div>
+        <div class="summary-row">
+          <span>Total Estimasi Sewa</span>
+          <span class="summary-total" id="sumTotal">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimasi DP Minimal (50%)</span>
+          <strong id="sumDp">Rp 0</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%; margin-top: 16px; padding: 14px;">
+          Kirim Pesanan Multi-Unit / All-In
+        </button>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+    </form>
+
+    <!-- PANEL SUKSES -->
+    <div id="successPanel" class="card success-panel">
+      <h2 style="margin-bottom: 6px;">Pesanan Berhasil Dikirim!</h2>
+      <p style="color: var(--muted); font-size: 14px;">Pesanan Anda telah masuk ke sistem <strong>ngalamtrans</strong> dengan status Menunggu Verifikasi.</p>
+      <div class="success-code" id="resBookingCode">NTM-000000</div>
+      <div style="margin-bottom: 20px; font-size: 14px; color: var(--muted);" id="resSummary"></div>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a id="waConfirmBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Konfirmasi via WhatsApp</a>
+        <button type="button" class="btn btn-outline" style="width: auto;" onclick="location.reload()">Buat Pesanan Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxR449dRnWXAU-2nzHpLgroBIsg4iwW_lbMslH9wzV51zBOeU9jScTXlO8PzYzQBLgh/exec";
+    const ADMIN_WA = "628111013222";
+    const DRIVER_FEE_PER_DAY = 150000;
+
+    let fleetCatalog = [
+      { name: "Toyota Avanza / Xenia", price: 350000, driverOnly: false },
+      { name: "Toyota Innova Reborn", price: 550000, driverOnly: false },
+      { name: "Toyota Innova Zenix", price: 750000, driverOnly: false },
+      { name: "Toyota Hiace Premio", price: 1300000, driverOnly: true },
+      { name: "Toyota Alphard Hybrid", price: 3500000, driverOnly: true },
+      { name: "Honda Brio RS", price: 300000, driverOnly: false }
+    ];
+
+    let unitCounter = 0;
+
+    function formatRp(num) {
+      return "Rp " + Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function todayISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function calcDays(start, end) {
+      if (!start || !end) return 1;
+      const s = new Date(start + "T00:00:00");
+      const e = new Date(end + "T00:00:00");
+      const diff = Math.round((e - s) / 86400000) + 1;
+      return diff >= 1 ? diff : 1;
+    }
+
+    function buildVehicleOptions() {
+      return fleetCatalog.map((u, idx) =>
+        `<option value="${idx}" data-name="${u.name}" data-price="${u.price}" data-driver-only="${u.driverOnly ? '1' : '0'}">${u.name} — ${formatRp(u.price)}/hari</option>`
+      ).join("");
+    }
+
+    async function loadFleetFromApi() {
+      const statusEl = document.getElementById("fleetStatus");
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json.status === "success" && json.fleet) {
+          const merged = [];
+          ["hatch", "mpv", "exec", "minibus"].forEach(cat => {
+            (json.fleet[cat] || []).forEach(item => {
+              merged.push({
+                name: item.name,
+                price: Number(item.price) || 350000,
+                driverOnly: Boolean(item.driverOnly)
+              });
+            });
+          });
+          if (merged.length) {
+            fleetCatalog = merged;
+            document.querySelectorAll(".u-vehicle").forEach(sel => {
+              const prevIdx = sel.selectedIndex;
+              sel.innerHTML = buildVehicleOptions();
+              if (prevIdx >= 0 && prevIdx < sel.options.length) sel.selectedIndex = prevIdx;
+            });
+            recalculateAll();
+            statusEl.textContent = `Armada Live (${fleetCatalog.length} Unit)`;
+            return;
+          }
+        }
+        statusEl.textContent = "Daftar Standar";
+      } catch (e) {
+        statusEl.textContent = "Daftar Standar";
+      }
+    }
+
+    function addUnitCard() {
+      unitCounter++;
+      const id = unitCounter;
+      const container = document.getElementById("unitsContainer");
+      const card = document.createElement("div");
+      card.className = "card unit-card";
+      card.dataset.id = id;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-title">2.${id} Detail Unit #<span class="unit-num">${id}</span></div>
+          <button type="button" class="btn btn-danger remove-unit-btn">Hapus</button>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>Pilih Kendaraan *</label>
+            <select class="u-vehicle">${buildVehicleOptions()}</select>
+          </div>
+          <div>
+            <label>Mode Layanan *</label>
+            <select class="u-mode">
+              <option value="allin">All-In (Mobil + Supir + BBM)</option>
+              <option value="driver">Dengan Supir (Tanpa BBM)</option>
+              <option value="self">Lepas Kunci</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 14px;">
+          <div>
+            <label>Tanggal Ambil *</label>
+            <input type="date" class="u-pickup-date" value="${todayISO(1)}" required />
+          </div>
+          <div>
+            <label>Tanggal Kembali *</label>
+            <input type="date" class="u-return-date" value="${todayISO(1)}" required />
+          </div>
+          <div>
+            <label>Jam Jemput *</label>
+            <input type="time" class="u-pickup-time" value="08:00" required />
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top: 14px;">
+          <div>
+            <label>Lokasi Penjemputan *</label>
+            <input type="text" class="u-pickup-loc" placeholder="Contoh: Stasiun Malang / Hotel" required />
+          </div>
+          <div>
+            <label>Tujuan Perjalanan *</label>
+            <input type="text" class="u-destination" placeholder="Contoh: Bromo / Batu / Surabaya" required />
+          </div>
+        </div>
+
+        <div class="allin-box u-allin-box">
+          <div class="allin-header">Kalkulasi BBM Paket All-In</div>
+          <div class="grid-3">
+            <div>
+              <label>Estimasi Jarak 1 Arah (km)</label>
+              <input type="number" class="u-km" min="1" value="60" />
+            </div>
+            <div>
+              <label>Konsumsi BBM (km/L)</label>
+              <input type="number" class="u-kml" min="4" max="30" step="0.5" value="10" />
+            </div>
+            <div>
+              <label>Harga BBM / Liter (Rp)</label>
+              <input type="number" class="u-fuel-price" min="5000" step="100" value="10000" />
+            </div>
+          </div>
+          <label class="checkbox-row" style="margin-top: 12px;">
+            <input type="checkbox" class="u-round-trip" checked />
+            <span>Pulang-Pergi (PP) — jarak otomatis dikali 2</span>
+          </label>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 8px;" class="u-fuel-info"></div>
+        </div>
+
+        <div class="unit-footer">
+          <div class="u-meta" style="color: var(--muted);">Durasi: 1 hari</div>
+          <div>Subtotal: <span class="unit-subtotal u-subtotal">Rp 0</span></div>
+        </div>
+      `;
+
+      container.appendChild(card);
+
+      card.querySelector(".remove-unit-btn").addEventListener("click", () => {
+        if (document.querySelectorAll(".unit-card").length <= 1) return;
+        card.remove();
+        renumberUnits();
+        recalculateAll();
+      });
+
+      card.querySelectorAll("input, select").forEach(el => {
+        el.addEventListener("input", recalculateAll);
+        el.addEventListener("change", recalculateAll);
+      });
+
+      renumberUnits();
+      recalculateAll();
+    }
+
+    function renumberUnits() {
+      const cards = document.querySelectorAll(".unit-card");
+      cards.forEach((card, i) => {
+        card.querySelector(".unit-num").textContent = i + 1;
+        card.querySelector(".remove-unit-btn").style.display = cards.length > 1 ? "inline-flex" : "none";
+      });
+    }
+
+    function getUnitData(card) {
+      const sel = card.querySelector(".u-vehicle");
+      const opt = sel.options[sel.selectedIndex];
+      const vehicle = opt ? opt.dataset.name : "Unit";
+      const dailyPrice = opt ? Number(opt.dataset.price) || 0 : 0;
+
+      const serviceMode = card.querySelector(".u-mode").value;
+      const pickupDate = card.querySelector(".u-pickup-date").value;
+      const returnDate = card.querySelector(".u-return-date").value || pickupDate;
+      const pickupTime = card.querySelector(".u-pickup-time").value || "08:00";
+      const pickupLocation = card.querySelector(".u-pickup-loc").value.trim();
+      const destination = card.querySelector(".u-destination").value.trim();
+
+      const days = calcDays(pickupDate, returnDate);
+      let subtotal = dailyPrice * days;
+      let totalKm = 0;
+      let roundTrip = false;
+      let liters = 0;
+      let fuelCost = 0;
+
+      if (serviceMode === "driver") {
+        subtotal += DRIVER_FEE_PER_DAY * days;
+      } else if (serviceMode === "allin") {
+        subtotal += DRIVER_FEE_PER_DAY * days;
+        const baseKm = Math.max(0, Number(card.querySelector(".u-km").value) || 0);
+        const kml = Math.max(1, Number(card.querySelector(".u-kml").value) || 10);
+        const fuelPrice = Math.max(0, Number(card.querySelector(".u-fuel-price").value) || 10000);
+        roundTrip = card.querySelector(".u-round-trip").checked;
+        totalKm = roundTrip ? baseKm * 2 : baseKm;
+        liters = Math.round((totalKm / kml) * 10) / 10;
+        fuelCost = Math.round(liters * fuelPrice);
+        subtotal += fuelCost;
+      }
+
+      return {
+        vehicle,
+        serviceMode,
+        pickupDate,
+        returnDate,
+        pickupTime,
+        days,
+        pickupLocation,
+        destination,
+        totalKm,
+        roundTrip,
+        liters,
+        fuelCost,
+        subtotal
+      };
+    }
+
+    function recalculateAll() {
+      const cards = document.querySelectorAll(".unit-card");
+      let grandTotal = 0;
+
+      cards.forEach(card => {
+        const u = getUnitData(card);
+        const allinBox = card.querySelector(".u-allin-box");
+        allinBox.style.display = u.serviceMode === "allin" ? "block" : "none";
+
+        if (u.serviceMode === "allin") {
+          card.querySelector(".u-fuel-info").textContent =
+            `Total Jarak: ${u.totalKm} km (${u.roundTrip ? "PP" : "1 arah"}) · Estimasi BBM: ${u.liters} L · Biaya BBM: ${formatRp(u.fuelCost)}`;
+        }
+
+        const modeText = u.serviceMode === "allin"
+          ? "All-In"
+          : (u.serviceMode === "driver" ? "Dengan Supir" : "Lepas Kunci");
+        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}`;
+        card.querySelector(".u-subtotal").textContent = formatRp(u.subtotal);
+        grandTotal += u.subtotal;
+      });
+
+      document.getElementById("sumUnits").textContent = `${cards.length} Unit`;
+      document.getElementById("sumTotal").textContent = formatRp(grandTotal);
+      document.getElementById("sumDp").textContent = formatRp(Math.round(grandTotal * 0.5));
+    }
+
+    document.getElementById("addUnitBtn").addEventListener("click", addUnitCard);
+
+    document.getElementById("customBookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusMsg = document.getElementById("statusMsg");
+      const submitBtn = document.getElementById("submitBtn");
+      statusMsg.className = "status-msg";
+      statusMsg.style.display = "none";
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+
+      const units = [];
+      let grandTotal = 0;
+      document.querySelectorAll(".unit-card").forEach(card => {
+        const u = getUnitData(card);
+        units.push(u);
+        grandTotal += u.subtotal;
+      });
+
+      const bookingCode = "NTM-" + Date.now().toString().slice(-6);
+      const payload = {
+        action: "submit_custom_booking",
+        booking_code: bookingCode,
+        name,
+        phone,
+        notes,
+        total: grandTotal,
+        created_at: new Date().toISOString(),
+        units
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim Pesanan...";
+
+      try {
+        const formData = new URLSearchParams();
+        formData.append("payload", JSON.stringify(payload));
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: formData
+        });
+
+        const result = await res.json();
+        if (result.status === "success") {
+          document.getElementById("customBookingForm").style.display = "none";
+          const panel = document.getElementById("successPanel");
+          panel.style.display = "block";
+          document.getElementById("resBookingCode").textContent = result.booking_code || bookingCode;
+          document.getElementById("resSummary").innerHTML =
+            `<strong>${name}</strong> · ${units.length} Unit · Total Estimasi: <strong>${formatRp(grandTotal)}</strong>`;
+
+          const waText = [
+            `Halo *ngalamtrans*, saya baru saja mengirim Custom Booking Multi-Unit:`,
+            `Kode Booking: *${result.booking_code || bookingCode}*`,
+            `Nama: ${name}`,
+            `Jumlah Unit: ${units.length}`,
+            `Estimasi Total: *${formatRp(grandTotal)}*`,
+            `Mohon dibantu verifikasi ketersediaan unit. Terima kasih!`
+          ].join("\n");
+          document.getElementById("waConfirmBtn").href =
+            `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waText)}`;
+        } else {
+          throw new Error(result.message || "Gagal menyimpan pesanan.");
+        }
+      } catch (err) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Gagal mengirim pesanan: " + err.message;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Pesanan Multi-Unit / All-In";
+      }
+    });
+
+    // Inisialisasi awal
+    addUnitCard();
+    loadFleetFromApi();
+  </script>
+</body>
+</html>
