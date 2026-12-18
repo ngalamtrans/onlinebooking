@@ -383,6 +383,13 @@
               </select>
               <span class="hint" data-i18n="hint_driver_fee">Biaya supir: dalam kota Rp 200.000 per hari · luar kota Jatim Rp 250.000 per hari</span>
             </div>
+            <div class="address-wrap" id="dest-city-wrap">
+              <div class="field">
+                <label for="dest_city" data-i18n="lbl_dest_city">Kota / provinsi tujuan</label>
+                <input type="text" id="dest_city" name="dest_city" placeholder="Misal: Yogyakarta, Bali, Jakarta" data-i18n-ph="ph_dest_city">
+                <span class="hint" data-i18n="hint_dest_city">Masukkan kota tujuan untuk memudahkan tim kami menyiapkan penawaran via WhatsApp.</span>
+              </div>
+            </div>
             <div class="address-wrap" id="trans-wrap">
               <div class="legend" style="margin-bottom:10px" data-i18n="lbl_trans">Transmisi</div>
               <div class="choice-grid" style="margin-bottom:18px">
@@ -414,9 +421,16 @@
               <label class="choice"><input type="radio" id="svc-driver" name="service" value="driver"><span><b data-i18n="opt_driver">Dengan supir</b><small data-i18n="opt_driver_sub">Supir profesional</small></span></label>
             </div>
             <div class="legend" style="margin-bottom:10px" data-i18n="lbl_handover">Lokasi serah terima</div>
-            <div class="choice-grid" style="margin-bottom:12px">
+            <div class="choice-grid" style="margin-bottom:12px" id="handover-grid">
               <label class="choice"><input type="radio" name="delivery" value="pickup" checked><span><b data-i18n="opt_office">Ambil di kantor</b><small data-i18n="opt_office_sub">Gratis</small></span></label>
               <label class="choice"><input type="radio" name="delivery" value="delivery"><span><b data-i18n="opt_delivery">Antar-jemput</b><small data-i18n="opt_delivery_sub">Diantar ke alamat Anda</small></span></label>
+            </div>
+            <div class="address-wrap" id="driver-pickup-wrap">
+              <div class="field">
+                <label for="driver_pickup_address" data-i18n="lbl_driver_pickup">Alamat penjemputan / Pinpoint Google Maps</label>
+                <textarea id="driver_pickup_address" name="driver_pickup_address" placeholder="Isi alamat lengkap penjemputan atau tempel tautan pinpoint Google Maps" data-i18n-ph="ph_driver_pickup"></textarea>
+                <div class="err" id="err-driver_pickup_address" data-i18n="err_driver_pickup">Isi alamat penjemputan atau tautan pinpoint Google Maps.</div>
+              </div>
             </div>
             <div class="address-wrap" id="address-wrap">
               <div class="field">
@@ -728,6 +742,7 @@
       lbl_vehicle: "Pilih kendaraan", opt_vehicle_empty: "— Pilih kendaraan —", err_vehicle: "Silakan pilih kendaraan.",
       lbl_dest: "Tujuan", hint_homebase: "Home base kami di Kota Malang",
       opt_dest_kota: "Dalam kota Malang", opt_dest_jatim: "Luar kota, Jawa Timur", opt_dest_luar: "Luar provinsi",
+      lbl_dest_city: "Kota / provinsi tujuan", ph_dest_city: "Misal: Yogyakarta, Bali, Jakarta", hint_dest_city: "Masukkan kota tujuan untuk memudahkan tim kami menyiapkan penawaran via WhatsApp.",
       hint_driver_fee: "Biaya supir: dalam kota Rp 200.000 per hari · luar kota Jatim Rp 250.000 per hari",
       lbl_trans: "Transmisi",
       opt_matic: "Matic", opt_matic_sub: "Lebih mudah di kota",
@@ -750,6 +765,7 @@
       err_zone: "Pilih wilayah untuk antar-jemput.",
       lbl_hotel_name: "Nama hotel", ph_hotel_name: "Nama hotel", err_hotel_name: "Isi nama hotel.",
       lbl_room_number: "Nomor kamar", ph_room_number: "Misal: 307", err_room_number: "Isi nomor kamar.",
+      lbl_driver_pickup: "Alamat penjemputan / Pinpoint Google Maps", ph_driver_pickup: "Isi alamat lengkap penjemputan atau tempel tautan pinpoint Google Maps", err_driver_pickup: "Isi alamat penjemputan atau tautan pinpoint Google Maps.", sum_driver_pickup: "Penjemputan",
       lbl_address: "Detail alamat", lbl_addr_home: "Alamat lengkap", lbl_addr_hotel: "Alamat hotel (opsional)",
       lbl_addr_transit: "Nomor kereta atau penerbangan (opsional)",
       ph_address: "Jalan, nomor, kelurahan, kota, atau detail lain", err_address: "Isi alamat lengkap untuk antar-jemput.",
@@ -766,7 +782,7 @@
       sum_dest: "Tujuan", sum_driver: "Supir", sum_delivery: "Antar-jemput", sum_total_lbl: "Estimasi total",
       sum_days_unit: "hari", sum_yes: "Ya", sum_no: "Tidak", sum_included: "Termasuk", sum_contact: "Hubungi kami",
       sum_pick_zone: "Pilih wilayah", sum_pick_point: "Pilih titik jemput",
-      sum_note: "Estimasi belum termasuk biaya BBM, toll, parkir, dan denda. Jumlah total akan dikonfirmasi bersama tim kami. Jika anda membutuhkan sewa kendaraan all in (include driver, BBM) silahkan melakukan pesanan melalui menu Multi-Unit/All in. Jika anda membutuhkan sewa kendaraan all in (include driver, BBM) silahkan melakukan pesanan melalui menu Multi-Unit/All in.",
+      sum_note: "Estimasi belum termasuk biaya BBM, toll, parkir, dan denda. Jumlah total akan dikonfirmasi bersama tim kami. Jika anda membutuhkan sewa kendaraan all in (include driver, BBM) silahkan melakukan pesanan melalui menu Multi-Unit/All in.",
       sum_quote_note: 'Untuk perjalanan luar provinsi dengan supir, silakan <a id="dest-wa" href="#" target="_blank" rel="noopener" style="color:var(--accent)">hubungi kami lewat WhatsApp</a>. Kami siapkan penawarannya.',
       btn_submit: "Kirim permintaan pesanan", btn_submitting: "Mengunggah KTP & menyimpan...",
       err_submit: "Maaf, terjadi gangguan koneksi saat menyimpan pesanan. Silakan coba lagi atau hubungi WhatsApp kami.",
@@ -815,6 +831,7 @@
       lbl_vehicle: "Select vehicle", opt_vehicle_empty: "— Select a vehicle —", err_vehicle: "Please select a vehicle.",
       lbl_dest: "Destination", hint_homebase: "Our home base is in Malang City",
       opt_dest_kota: "Within Malang City", opt_dest_jatim: "Out of town, East Java", opt_dest_luar: "Outside East Java province",
+      lbl_dest_city: "Destination city / province", ph_dest_city: "e.g. Yogyakarta, Bali, Jakarta", hint_dest_city: "Enter your destination city so our team can prepare a custom quote via WhatsApp.",
       hint_driver_fee: "Driver fee: Malang city IDR 200,000/day · East Java out-of-town IDR 250,000/day",
       lbl_trans: "Transmission",
       opt_matic: "Automatic", opt_matic_sub: "Easier for city driving",
@@ -837,6 +854,7 @@
       err_zone: "Please select a delivery area.",
       lbl_hotel_name: "Hotel name", ph_hotel_name: "Hotel name", err_hotel_name: "Please enter the hotel name.",
       lbl_room_number: "Room number", ph_room_number: "e.g. 307", err_room_number: "Please enter your room number.",
+      lbl_driver_pickup: "Pick-up address / Google Maps pinpoint", ph_driver_pickup: "Enter full pick-up address or paste Google Maps pinpoint link", err_driver_pickup: "Please enter pick-up address or Google Maps pinpoint link.", sum_driver_pickup: "Pick-up",
       lbl_address: "Address details", lbl_addr_home: "Full address", lbl_addr_hotel: "Hotel address (optional)",
       lbl_addr_transit: "Train or flight number (optional)",
       ph_address: "Street, number, district, city, or other details", err_address: "Please enter the full address for delivery.",
@@ -880,7 +898,7 @@
   const t = (key) => (I18N[curLang] && I18N[curLang][key]) || I18N.id[key] || key;
 
   const DRIVER_FEES = { kota: 200000, jatim: 250000, luar: null };
-  const DRIVER_SURCHARGE = { minibus: 50000, exec: 150000 };
+  const DRIVER_SURCHARGE = { minibus: { kota: 50000, jatim: 50000 }, exec: { kota: 200000, jatim: 300000 } };
   const DEST_LABEL = {
     id: { kota: "Dalam kota Malang", jatim: "Luar kota, Jawa Timur", luar: "Luar provinsi" },
     en: { kota: "Within Malang City", jatim: "Out of town, East Java", luar: "Outside East Java province" }
@@ -1282,33 +1300,49 @@
     else if (wasLocked) svcSelf.checked = true;
     wasLocked = locked;
     transWrap.classList.toggle("show", !!v && !locked);
+    const driverOnlyWrap = $("#driver-pickup-wrap");
+    const handoverGrid = $("#handover-grid");
+    const deliveryRadios = form.querySelectorAll('input[name="delivery"]');
+    deliveryRadios.forEach(r => { r.disabled = locked; });
+    if (handoverGrid) handoverGrid.style.opacity = locked ? "0.45" : "1";
+    if (driverOnlyWrap) driverOnlyWrap.classList.toggle("show", locked);
+
     const days = daysBetween();
-    addressWrap.classList.toggle("show", isDelivery());
+    const showDelivery = !locked && isDelivery();
+    addressWrap.classList.toggle("show", showDelivery);
     const point = pointSel.value, isHotel = point === "hotel", isHome = point === "rumah";
-    const zoneKey = isDelivery() ? zoneOf() : "";
+    const zoneKey = showDelivery ? zoneOf() : "";
     const deliveryFee = zoneKey ? ZONE_FEE[zoneKey] : 0;
-    zoneWrap.classList.toggle("show", isDelivery() && (isHotel || isHome));
-    hotelWrap.classList.toggle("show", isDelivery() && isHotel);
+    zoneWrap.classList.toggle("show", showDelivery && (isHotel || isHome));
+    hotelWrap.classList.toggle("show", showDelivery && isHotel);
     addrLabel.textContent = isHome ? t("lbl_addr_home") : isHotel ? t("lbl_addr_hotel") : point ? t("lbl_addr_transit") : t("lbl_address");
     const billed = Math.max(days, 1);
     const base = v ? v.price * billed : 0;
     const dest = destSel.value;
     const feePerDay = DRIVER_FEES[dest];
     const needsQuote = dest === "luar" && (locked || isDriver());
-    const surchargePerDay = v && locked ? (DRIVER_SURCHARGE[v.catId] || 0) : 0;
-    const driver = v && !needsQuote ? (locked ? surchargePerDay * billed : (isDriver() && feePerDay ? feePerDay * billed : 0)) : 0;
+    const surchargePerDay = v && locked ? ((DRIVER_SURCHARGE[v.catId] && DRIVER_SURCHARGE[v.catId][dest]) || 0) : 0;
+    const driver = v && !needsQuote ? (locked ? ((feePerDay || 0) + surchargePerDay) * billed : (isDriver() && feePerDay ? feePerDay * billed : 0)) : 0;
     const delivery = deliveryFee;
     const total = base + driver + delivery;
-    $("#s-dest").textContent = DEST_LABEL[curLang][dest];
+    const destCityWrap = $("#dest-city-wrap");
+    const destCityInput = $("#dest_city");
+    if (destCityWrap) destCityWrap.classList.toggle("show", dest === "luar");
+    const destCityVal = destCityInput ? destCityInput.value.trim() : "";
+    $("#s-dest").textContent = dest === "luar" && destCityVal ? `${DEST_LABEL[curLang][dest]} (${destCityVal})` : DEST_LABEL[curLang][dest];
     destNote.style.display = needsQuote ? "block" : "none";
     const destWa = $("#dest-wa");
-    if (destWa) destWa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t("wa_quote_msg"));
+    if (destWa) {
+      const cityPart = destCityVal ? (curLang === "en" ? ` to ${destCityVal}` : ` ke ${destCityVal}`) : "";
+      const unitPart = v ? (curLang === "en" ? ` (${v.name})` : ` (${v.name})`) : "";
+      destWa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t("wa_quote_msg") + cityPart + unitPart);
+    }
     document.querySelector("#submit-btn").disabled = needsQuote;
     $("#s-vehicle").textContent = v ? v.name : "—";
     $("#s-days").textContent = days ? `${days} ${t("sum_days_unit")}` : "—";
     $("#s-base").textContent = v ? fmt(base) : "—";
     $("#s-driver").textContent = locked ? (needsQuote ? t("sum_contact") : fmt(driver)) : (isDriver() ? (needsQuote ? t("sum_contact") : (v ? fmt(driver) : t("sum_yes"))) : t("sum_no"));
-    $("#s-delivery").textContent = !isDelivery() ? t("sum_no") : (zoneKey ? fmt(delivery) + " · " + ZONE_LABEL[zoneKey] : (point ? t("sum_pick_zone") : t("sum_pick_point")));
+    $("#s-delivery").textContent = locked ? t("sum_driver_pickup") : (!isDelivery() ? t("sum_no") : (zoneKey ? fmt(delivery) + " · " + ZONE_LABEL[zoneKey] : (point ? t("sum_pick_zone") : t("sum_pick_point"))));
     $("#s-total").textContent = needsQuote ? t("sum_contact") : fmt(total);
     return { v, days, base, driver, delivery, total, locked, dest, needsQuote };
   }
@@ -1340,7 +1374,12 @@
     const soc = parseSocialAccount();
     mark("social_handle", !soc.valid);
     mark("ktp_file", !ktpPayload);
-    if (isDelivery()) {
+    const vSel = flatUnits.find(x => x.uid === vehicleSel.value);
+    const isLockedUnit = !!(vSel && vSel.driverOnly);
+    if (isLockedUnit) {
+      const dpEl = document.getElementById("driver_pickup_address");
+      mark("driver_pickup_address", !dpEl || dpEl.value.trim().length < 5);
+    } else if (isDelivery()) {
       mark("pickup_point", !pointSel.value);
       const pt = pointSel.value;
       if (pt === "hotel" || pt === "rumah") mark("zone", !zoneSel.value);
@@ -1427,14 +1466,14 @@
       days: s.days,
       with_driver: s.locked || isDriver() ? "Dengan Supir" : "Lepas Kunci",
       transmission: s.locked ? "With driver only" : (form.transmission.value === "manual" ? "Manual" : "Matic"),
-      delivery: isDelivery() ? "Antar-jemput" : "Ambil di kantor",
-      address: isDelivery() ? form.address.value.trim() : "",
+      delivery: s.locked ? "Penjemputan (Driver Only)" : (isDelivery() ? "Antar-jemput" : "Ambil di kantor"),
+      address: s.locked ? (document.getElementById("driver_pickup_address").value.trim()) : (isDelivery() ? form.address.value.trim() : ""),
       pickup_point: isDelivery() ? pointSel.options[pointSel.selectedIndex].text : "",
       zone: isDelivery() && zoneOf() ? ZONE_LABEL[zoneOf()] : "",
       hotel_name: isDelivery() && pointSel.value === "hotel" ? hotelInput.value.trim() : "",
       room_number: isDelivery() && pointSel.value === "hotel" ? roomInput.value.trim() : "",
       notes: form.notes.value.trim(),
-      destination: DEST_LABEL[curLang][s.dest],
+      destination: s.dest === "luar" && document.getElementById("dest_city").value.trim() ? `${DEST_LABEL[curLang][s.dest]} (${document.getElementById("dest_city").value.trim()})` : DEST_LABEL[curLang][s.dest],
       total: s.total,
       social_platform: socPlat.value,
       social_handle: soc.handle,
