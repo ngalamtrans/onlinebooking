@@ -10,7 +10,1753 @@
   <style>
   :root{
     --ground:#17181C; --paper:#20232A; --soft:#1C1F26; --ink:#F1EDE5; --ink-2:#AEB2BB; --dark:#0E0F12; --btn:#F1EDE5; color-scheme:dark;
+    --accent:#FFC21A; --accent-ink:#14161A; --line:#353943; --ok:#5FD39A; --err:#FF8A80;<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ngalamtrans — Sewa Mobil Lepas Kunci & Dengan Supir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --ground:#17181C; --paper:#20232A; --soft:#1C1F26; --ink:#F1EDE5; --ink-2:#AEB2BB; --dark:#0E0F12; --btn:#F1EDE5; color-scheme:dark;
     --accent:#FFC21A; --accent-ink:#14161A; --line:#353943; --ok:#5FD39A; --err:#FF8A80;
+    --display:'Anton', 'Arial Narrow', Impact, sans-serif; --body:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.005em}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:10px;border:2px solid var(--btn);background:var(--btn);color:var(--dark);font:600 16px/1 var(--body);cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+  .btn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn-accent:hover{background:var(--btn);color:var(--dark);border-color:var(--btn)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--dark)}
+
+  /* NAV & LANG SWITCHER */
+  header.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .logo{font-family:var(--display);font-size:28px;text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+  .logo span{background:var(--accent);color:var(--accent-ink);padding:0 6px;margin-left:2px}
+  .menu{display:flex;gap:22px;list-style:none}
+  .menu a{text-decoration:none;font-weight:500;font-size:14.5px}
+  .menu a:hover{text-decoration:underline;text-underline-offset:6px}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .nav .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+  .lang-switch{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px;height:44px;align-items:center}
+  .lang-btn{background:transparent;border:none;color:var(--ink-2);font:600 13px/1 var(--body);padding:0 11px;height:36px;border-radius:7px;cursor:pointer;transition:all .15s}
+  .lang-btn:hover{color:var(--ink)}
+  .lang-btn.active{background:var(--accent);color:var(--accent-ink)}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:64px 0 72px}
+  .hero h1{font-size:clamp(56px,8.4vw,112px);margin:14px 0 22px}
+  .hero h1 em{font-style:normal;background:var(--accent);color:var(--accent-ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero p.lead{font-size:18px;color:var(--ink-2);max-width:520px;margin-bottom:32px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:36px;font-size:14px;font-weight:500}
+  .hero-points li{list-style:none;display:flex;align-items:center;gap:8px}
+  .hero-points li::before{content:"";width:8px;height:8px;background:var(--accent);border:1.5px solid var(--ink);border-radius:2px}
+  .hero-media{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/4.3;background:var(--soft)}
+  .hero-media img{width:100%;height:100%;object-fit:cover}
+  .hero-tag{position:absolute;left:18px;bottom:18px;background:var(--dark);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hero-tag strong{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:var(--accent);text-transform:uppercase}
+
+  /* SECTIONS */
+  section.block{padding:72px 0;border-top:1px solid var(--line)}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+  .head h2{font-size:clamp(40px,5vw,64px);margin-top:10px}
+  .head p{max-width:420px;color:var(--ink-2)}
+
+  /* FLEET SLIDER CARDS */
+  .fleet{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .car{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .car .pic{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden;user-select:none}
+  .car .slides{display:flex;width:100%;height:100%;transition:transform .32s cubic-bezier(.25,.8,.25,1)}
+  .car .slide{flex:0 0 100%;width:100%;height:100%;position:relative}
+  .car .slide img{width:100%;height:100%;object-fit:cover}
+  .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(14,15,18,.78);color:#fff;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:background .15s,color .15s}
+  .slide-arrow:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .slide-arrow.prev{left:8px}
+  .slide-arrow.next{right:8px}
+  .slide-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:3}
+  .slide-dot{width:7px;height:7px;border-radius:999px;border:none;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:all .2s}
+  .slide-dot.active{width:18px;background:var(--accent)}
+  .slide-badge{position:absolute;top:10px;right:10px;background:rgba(14,15,18,.82);border:1px solid var(--line);color:var(--ink);font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;z-index:2}
+
+  .car .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .car .cls{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .car h3{font-size:28px;line-height:1.08;min-height:30px}
+  .specs{display:flex;gap:8px;flex-wrap:wrap}
+  .specs span{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .car .price{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px dashed var(--line)}
+  .car .price b{font-size:21px;font-weight:700;display:block;line-height:1.1}
+  .car .price small{font-size:13px;color:var(--ink-2)}
+  .car .btn{min-height:44px;padding:0 16px;font-size:14px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .step .n{font-family:var(--display);font-size:56px;line-height:1;background:var(--accent);color:var(--accent-ink);display:inline-block;padding:6px 14px 2px;border-radius:10px;margin-bottom:18px}
+  .step h3{font-size:30px;margin-bottom:10px}
+  .step p{color:var(--ink-2);font-size:15px}
+
+  /* PORTFOLIO GALLERY */
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .port-item{position:relative;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);aspect-ratio:4/3;cursor:pointer}
+  .port-item img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .port-item:hover img{transform:scale(1.04)}
+  .port-cap{position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;background:linear-gradient(to top,rgba(14,15,18,.94),rgba(14,15,18,0));font-size:14px;font-weight:500;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .port-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:2}
+  .port-type{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,194,26,.2);color:var(--accent);border:1px solid rgba(255,194,26,.4);padding:2px 8px;border-radius:6px;flex:none}
+  .empty-box{background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:36px;text-align:center;color:var(--ink-2)}
+
+  /* LIGHTBOX MODAL */
+  .modal{position:fixed;inset:0;background:rgba(10,11,14,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{position:relative;max-width:960px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .modal-media{width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center}
+  .modal-media img{max-height:76vh;width:auto;object-fit:contain}
+  .modal-media iframe{width:100%;height:100%;border:0}
+  .modal-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px}
+  .modal-close{background:var(--accent);color:var(--accent-ink);border:none;border-radius:8px;padding:8px 16px;font:600 14px/1 var(--body);cursor:pointer}
+  .quote-modal-box{max-width:460px;width:100%;padding:28px;background:var(--paper);border:2px solid var(--accent);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .quote-modal-box h3{font-size:30px;color:var(--accent);margin-bottom:8px}
+  .quote-modal-box p{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+  .quote-modal-actions{display:flex;gap:10px;margin-top:16px}
+  .quote-modal-actions .btn{flex:1;min-height:48px;font-size:15px}
+
+  /* REVIEWS */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rev-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+  .rev-stars{color:var(--accent);font-size:18px;letter-spacing:2px}
+  .rev-text{font-size:15px;color:var(--ink);line-height:1.65;flex:1}
+  .rev-meta{padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .rev-meta strong{display:block;font-size:15px;font-weight:600}
+  .rev-meta small{font-size:13px;color:var(--ink-2)}
+  .rev-car{font-size:12px;font-weight:600;color:var(--accent);background:rgba(255,194,26,.12);border:1px solid rgba(255,194,26,.3);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  /* BOOKING */
+  .booking{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+  .form-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:32px}
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+  .field label,.legend{font-size:14px;font-weight:600}
+  .field .hint{font-size:12.5px;color:var(--ink-2);font-weight:400}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  input,select,textarea{font:400 16px/1.4 var(--body);color:var(--ink);background:var(--ground);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--accent)}
+  input.invalid,select.invalid,textarea.invalid{border-color:var(--err)}
+  .err{font-size:13px;color:var(--err);min-height:0;display:none}
+  .err.show{display:block}
+  .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice span{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--ground);cursor:pointer;min-height:72px;transition:all .15s}
+  .choice span b{font-size:15px;font-weight:600}
+  .choice span small{font-size:13px;color:var(--ink-2)}
+  .choice input:checked + span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+  .choice input:checked + span small{color:var(--accent-ink)}
+  .choice input:focus-visible + span{outline:3px solid var(--ink);outline-offset:2px}
+  .address-wrap{display:none}
+  .address-wrap.show{display:block}
+
+  /* KTP & SOCIAL INPUT */
+  .upload-box{border:1.5px dashed var(--line);border-radius:12px;padding:16px;background:var(--ground);display:flex;flex-direction:column;gap:12px}
+  .upload-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .upload-btn{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:9px;font:600 14px/1 var(--body);cursor:pointer}
+  .upload-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .ktp-preview{display:none;align-items:center;gap:14px;background:var(--soft);padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+  .ktp-preview.show{display:flex}
+  .ktp-preview img{width:88px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+  .ktp-info{flex:1;font-size:13px}
+  .ktp-info b{display:block;color:var(--ok)}
+  .social-preview{font-size:12.5px;color:var(--accent);display:none}
+  .social-preview.show{display:block}
+
+  .summary{position:sticky;top:96px;background:var(--dark);border:1px solid var(--line);color:#fff;border-radius:18px;padding:30px}
+  .summary h3{font-size:36px;color:var(--accent);margin-bottom:18px}
+  .sum-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+  .sum-line span:first-child{color:rgba(255,255,255,.7)}
+  .sum-line span:last-child{text-align:right;font-weight:500}
+  .sum-total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:12px}
+  .sum-total small{color:rgba(255,255,255,.7);font-size:13px}
+  .sum-total b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--accent)}
+  .summary .note{margin-top:18px;font-size:13px;color:rgba(255,255,255,.7)}
+  .submit{width:100%;margin-top:24px;min-height:58px;font-size:17px}
+  .submit-msg{margin-top:14px;font-size:14px;display:none;padding:12px 14px;border-radius:10px}
+  .submit-msg.show{display:block}
+  .submit-msg.bad{background:rgba(255,138,128,.14);color:#FFB4AB}
+  .done{display:none;text-align:left}
+  .done.show{display:block}
+  .done .code{font-family:var(--display);font-size:44px;background:var(--accent);color:var(--accent-ink);display:inline-block;padding:4px 16px 0;border-radius:10px;margin:8px 0 14px}
+  .done p{font-size:15px;color:rgba(255,255,255,.85);margin-bottom:16px}
+  .done .btn{width:100%;background:#25D366;border-color:#25D366;color:#0d1f14;margin-bottom:10px}
+  .done .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+  .done .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4);width:100%}
+  .done .btn-ghost:hover{background:#fff;color:var(--ink)}
+
+  /* RULES */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .rule-card{background:var(--soft);border-radius:16px;padding:28px}
+  .rule-card h3{font-size:30px;margin-bottom:14px}
+  .rule-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+  .rule-card li{display:flex;gap:12px}
+  .rule-card li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;background:var(--ink);border-radius:2px}
+
+  footer{background:var(--dark);color:#fff;border-top:1px solid var(--line);padding:56px 0 32px;margin-top:0}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  .foot .logo{color:#fff;font-size:44px;display:block}
+  .foot p{color:rgba(255,255,255,.72);font-size:14px;max-width:360px;margin-top:12px}
+  .foot h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-weight:600}
+  .foot a{display:block;text-decoration:none;font-size:15px;margin-bottom:8px;color:#fff}
+  .foot a:hover{text-decoration:underline}
+  .copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.6)}
+
+  @media (max-width:1024px){
+    .fleet{grid-template-columns:repeat(2,1fr)}
+    .portfolio-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+    .booking{grid-template-columns:1fr}
+    .summary{position:static}
+  }
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding:40px 0 48px}
+    .hero-media{aspect-ratio:4/3}
+    .steps,.rules{grid-template-columns:1fr}
+    .menu{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .fleet,.portfolio-grid,.reviews-grid{grid-template-columns:1fr}
+    .row,.choice-grid{grid-template-columns:1fr}
+    .form-card{padding:22px}
+    .nav .btn{padding:0 12px;font-size:13px}
+    .lang-btn{padding:0 8px;font-size:12px}
+    section.block{padding:52px 0}
+    .hero-tag strong{font-size:28px}
+  }
+  </style>
+  <style id="nt-review-add-style">
+  .nt-rev-box{background:var(--paper);border:2px solid var(--accent);border-radius:18px;padding:32px;margin-bottom:32px;display:none}
+  .nt-rev-box.show{display:block}
+  .nt-rev-box h3{font-size:34px;color:var(--accent);margin:8px 0 18px}
+  .nt-rev-msg{margin-top:14px;font-size:14px;display:none;padding:12px 14px;border-radius:10px}
+  .nt-rev-msg.show{display:block}
+  .nt-rev-msg.ok{background:rgba(95,211,154,.14);color:var(--ok)}
+  .nt-rev-msg.bad{background:rgba(255,138,128,.14);color:#FFB4AB}
+  @media (max-width:560px){.nt-rev-box{padding:22px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="#top">ngalam<span>trans</span></a>
+      <ul class="menu">
+        <li><a href="#armada" data-i18n="nav_fleet">Armada</a></li>
+        <li><a href="#cara" data-i18n="nav_how">Cara sewa</a></li>
+        <li><a href="#portofolio" data-i18n="nav_port">Portofolio</a></li>
+        <li><a href="#ulasan" data-i18n="nav_rev">Ulasan</a></li>
+        <li><a href="#aturan" data-i18n="nav_terms">Syarat</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa / Select language">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="btn" href="./custom-booking.html" style="background:#FFC21A;color:#14161A;font-weight:800;">Multi-Unit / All-In</a>
+        <a class="btn" href="#pesan" data-i18n="nav_cta">Pesan sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Rental mobil · Jawa Timur</div>
+        <h1 data-i18n-html="hero_title">Sewa mobil, <em>jalan</em> tanpa ribet.</h1>
+        <p class="lead" data-i18n="hero_lead">Lepas kunci atau dengan supir, untuk harian sampai mingguan. Pilih mobil, isi formulir singkat, dan tim kami konfirmasi lewat WhatsApp.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="#pesan" data-i18n="hero_btn_book">Pesan sekarang</a>
+          <a class="btn btn-ghost" href="#armada" data-i18n="hero_btn_fleet">Lihat armada</a>
+        </div>
+        <ul class="hero-points">
+          <li data-i18n="hero_pt1">Armada terawat</li>
+          <li data-i18n="hero_pt2">Harga jelas, tanpa biaya tersembunyi</li>
+          <li data-i18n="hero_pt3">Antar-jemput tersedia</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.pexels.com/photos/21821470/pexels-photo-21821470.jpeg" alt="Mobil putih melaju di jalan kota">
+        <div class="hero-tag">
+          <strong data-i18n="hero_tag_price">Mulai IDR300k</strong>
+          <span data-i18n="hero_tag_sub">per hari, city car</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARMADA SLIDER PER FOLDER -->
+    <section class="block" id="armada">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-i18n="fleet_eyebrow">Armada kami</div>
+            <h2 data-i18n-html="fleet_title">Pilih yang pas<br>untuk perjalananmu</h2>
+          </div>
+          <p data-i18n="fleet_desc">Geser foto pada setiap kategori untuk melihat pilihan tipe mobil dan tarif sewa masing-masing.</p>
+        </div>
+        <div class="fleet" id="fleet"></div>
+      </div>
+    </section>
+
+    <!-- CARA SEWA -->
+    <section class="block" id="cara">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-i18n="how_eyebrow">Cara sewa</div>
+            <h2 data-i18n-html="how_title">Tiga langkah,<br>selesai hari ini</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="n">01</div>
+            <h3 data-i18n="step1_title">Pilih mobil</h3>
+            <p data-i18n="step1_desc">Tentukan kendaraan dan tanggal sewa. Total harga langsung terhitung di formulir.</p>
+          </div>
+          <div class="step">
+            <div class="n">02</div>
+            <h3 data-i18n="step2_title">Isi formulir</h3>
+            <p data-i18n="step2_desc">Lengkapi data diri, unggah foto KTP, akun media sosial, dan detail penjemputan.</p>
+          </div>
+          <div class="step">
+            <div class="n">03</div>
+            <h3 data-i18n="step3_title">Verifikasi & jalan</h3>
+            <p data-i18n="step3_desc">Operator memverifikasi data Anda dan mengirimkan invoice serta jadwal konfirmasi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTOFOLIO PELAYANAN (FOTO & VIDEO OTOMATIS DARI DRIVE) -->
+    <section class="block" id="portofolio">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-i18n="port_eyebrow">Portofolio pelayanan</div>
+            <h2 data-i18n-html="port_title">Dokumentasi perjalanan<br>& tamu kami</h2>
+          </div>
+          <p data-i18n="port_desc">Momen pendampingan wisata, perjalanan dinas VIP, dan layanan transportasi di Jawa Timur.</p>
+        </div>
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- ULASAN / REVIEW PELANGGAN -->
+    <section class="block" id="ulasan">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-i18n="rev_eyebrow">Ulasan pelanggan</div>
+            <h2 data-i18n-html="rev_title">Kata mereka yang<br>sudah jalan bersama kami</h2>
+          </div>
+          <p data-i18n="rev_desc">Pengalaman nyata penyewa lepas kunci, keluarga, hingga tamu korporasi.</p>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- FORMULIR PEMESANAN -->
+    <section class="block" id="pesan">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-i18n="book_eyebrow">Menu pemesanan</div>
+            <h2 data-i18n="book_title">Pesan kendaraan</h2>
+          </div>
+          <p data-i18n="book_desc">Pesanan ini adalah permintaan booking. Operator kami akan memverifikasi data dan mengirimkan invoice resmi.</p>
+        </div>
+        <div class="booking">
+          <form class="form-card" id="booking-form" novalidate>
+            <div class="field">
+              <label for="vehicle" data-i18n="lbl_vehicle">Pilih kendaraan</label>
+              <select id="vehicle" name="vehicle" required></select>
+              <div class="err" id="err-vehicle" data-i18n="err_vehicle">Silakan pilih kendaraan.</div>
+            </div>
+            <div class="field">
+              <label for="destination"><span data-i18n="lbl_dest">Tujuan</span> <span class="hint" data-i18n="hint_homebase">Home base kami di Kota Malang</span></label>
+              <select id="destination" name="destination">
+                <option value="kota" selected data-i18n="opt_dest_kota">Dalam kota Malang</option>
+                <option value="jatim" data-i18n="opt_dest_jatim">Luar kota, Jawa Timur</option>
+                <option value="luar" data-i18n="opt_dest_luar">Luar provinsi</option>
+              </select>
+              <span class="hint" data-i18n="hint_driver_fee">Biaya supir: dalam kota Rp 200.000 per hari · luar kota Jatim Rp 250.000 per hari</span>
+            </div>
+            <div class="address-wrap" id="dest-city-wrap">
+              <div class="field">
+                <label for="dest_city" data-i18n="lbl_dest_city">Kota / provinsi tujuan</label>
+                <input type="text" id="dest_city" name="dest_city" placeholder="Misal: Yogyakarta, Bali, Jakarta" data-i18n-ph="ph_dest_city">
+                <span class="hint" data-i18n="hint_dest_city">Masukkan kota tujuan untuk memudahkan tim kami menyiapkan penawaran via WhatsApp.</span>
+              </div>
+            </div>
+            <div class="address-wrap" id="trans-wrap">
+              <div class="legend" style="margin-bottom:10px" data-i18n="lbl_trans">Transmisi</div>
+              <div class="choice-grid" style="margin-bottom:18px">
+                <label class="choice"><input type="radio" name="transmission" value="matic" checked><span><b data-i18n="opt_matic">Matic</b><small data-i18n="opt_matic_sub">Lebih mudah di kota</small></span></label>
+                <label class="choice"><input type="radio" name="transmission" value="manual"><span><b data-i18n="opt_manual">Manual</b><small data-i18n="opt_manual_sub">Lebih hemat bahan bakar</small></span></label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="pickup_date" data-i18n="lbl_pickup_date">Tanggal ambil</label>
+                <input type="date" id="pickup_date" name="pickup_date" required>
+                <div class="err" id="err-pickup_date" data-i18n="err_pickup_date">Pilih tanggal ambil.</div>
+              </div>
+              <div class="field">
+                <label for="return_date" data-i18n="lbl_return_date">Tanggal kembali</label>
+                <input type="date" id="return_date" name="return_date" required>
+                <div class="err" id="err-return_date" data-i18n="err_return_date">Tanggal kembali tidak boleh sebelum tanggal ambil.</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pickup_time" data-i18n="lbl_pickup_time">Jam ambil</label>
+              <select id="pickup_time" name="pickup_time">
+                <option>07:00</option><option>08:00</option><option selected>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option>
+              </select>
+            </div>
+            <div class="legend" style="margin-bottom:10px" data-i18n="lbl_service">Jenis sewa</div>
+            <div class="choice-grid" style="margin-bottom:18px">
+              <label class="choice"><input type="radio" id="svc-self" name="service" value="self" checked><span><b data-i18n="opt_self">Lepas kunci</b><small data-i18n="opt_self_sub">Anda yang menyetir</small></span></label>
+              <label class="choice"><input type="radio" id="svc-driver" name="service" value="driver"><span><b data-i18n="opt_driver">Dengan supir</b><small data-i18n="opt_driver_sub">Supir profesional</small></span></label>
+            </div>
+            <div class="legend" style="margin-bottom:10px" data-i18n="lbl_handover">Lokasi serah terima</div>
+            <div class="choice-grid" style="margin-bottom:12px" id="handover-grid">
+              <label class="choice"><input type="radio" name="delivery" value="pickup" checked><span><b data-i18n="opt_office">Ambil di kantor</b><small data-i18n="opt_office_sub">Gratis</small></span></label>
+              <label class="choice"><input type="radio" name="delivery" value="delivery"><span><b data-i18n="opt_delivery">Antar-jemput</b><small data-i18n="opt_delivery_sub">Diantar ke alamat Anda</small></span></label>
+            </div>
+            <div class="address-wrap" id="driver-pickup-wrap">
+              <div class="field">
+                <label for="driver_pickup_address" data-i18n="lbl_driver_pickup">Alamat penjemputan / Pinpoint Google Maps</label>
+                <textarea id="driver_pickup_address" name="driver_pickup_address" placeholder="Isi alamat lengkap penjemputan atau tempel tautan pinpoint Google Maps" data-i18n-ph="ph_driver_pickup"></textarea>
+                <div class="err" id="err-driver_pickup_address" data-i18n="err_driver_pickup">Isi alamat penjemputan atau tautan pinpoint Google Maps.</div>
+              </div>
+            </div>
+            <div class="address-wrap" id="address-wrap">
+              <div class="field">
+                <label for="pickup_point" data-i18n="lbl_point">Titik jemput</label>
+                <select id="pickup_point" name="pickup_point">
+                  <option value="" data-i18n="opt_point_empty">— Pilih titik jemput —</option>
+                  <option value="st_malang" data-i18n="opt_st_malang">Stasiun KA Malang</option>
+                  <option value="st_surabaya" data-i18n="opt_st_surabaya">Stasiun KA Surabaya</option>
+                  <option value="bdr_malang" data-i18n="opt_bdr_malang">Bandara ABD Saleh</option>
+                  <option value="bdr_surabaya" data-i18n="opt_bdr_surabaya">Bandara Juanda</option>
+                  <option value="hotel" data-i18n="opt_hotel">Hotel</option>
+                  <option value="rumah" data-i18n="opt_home">Rumah</option>
+                </select>
+                <div class="err" id="err-pickup_point" data-i18n="err_point">Pilih titik jemput.</div>
+              </div>
+              <div class="field address-wrap" id="zone-wrap">
+                <label for="zone" data-i18n="lbl_zone">Wilayah antar-jemput</label>
+                <select id="zone" name="zone">
+                  <option value="" data-i18n="opt_zone_empty">— Pilih wilayah —</option>
+                  <option value="malang" data-i18n="opt_zone_malang">Kota Malang & Batu (Rp 100.000)</option>
+                  <option value="surabaya" data-i18n="opt_zone_surabaya">Surabaya (Rp 300.000)</option>
+                </select>
+                <div class="err" id="err-zone" data-i18n="err_zone">Pilih wilayah untuk antar-jemput.</div>
+              </div>
+              <div class="address-wrap" id="hotel-wrap">
+                <div class="row">
+                  <div class="field">
+                    <label for="hotel_name" data-i18n="lbl_hotel_name">Nama hotel</label>
+                    <input type="text" id="hotel_name" name="hotel_name" placeholder="Nama hotel" data-i18n-ph="ph_hotel_name">
+                    <div class="err" id="err-hotel_name" data-i18n="err_hotel_name">Isi nama hotel.</div>
+                  </div>
+                  <div class="field">
+                    <label for="room_number" data-i18n="lbl_room_number">Nomor kamar</label>
+                    <input type="text" id="room_number" name="room_number" placeholder="Misal: 307" data-i18n-ph="ph_room_number">
+                    <div class="err" id="err-room_number" data-i18n="err_room_number">Isi nomor kamar.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="address" id="address-label" data-i18n="lbl_address">Detail alamat</label>
+                <textarea id="address" name="address" placeholder="Jalan, nomor, kelurahan, kota, atau detail lain" data-i18n-ph="ph_address"></textarea>
+                <div class="err" id="err-address" data-i18n="err_address">Isi alamat lengkap untuk antar-jemput.</div>
+              </div>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+            <!-- DATA PEMESAN, SOSMED & UPLOAD KTP -->
+            <div class="row">
+              <div class="field">
+                <label for="name" data-i18n="lbl_name">Nama lengkap</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Sesuai KTP" data-i18n-ph="ph_name" required>
+                <div class="err" id="err-name" data-i18n="err_name">Nama wajib diisi.</div>
+              </div>
+              <div class="field">
+                <label for="phone" data-i18n="lbl_phone">Nomor WhatsApp</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+                <div class="err" id="err-phone" data-i18n="err_phone">Isi nomor WhatsApp yang aktif (minimal 9 digit).</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="social_platform" data-i18n="lbl_soc_plat">Akun media sosial</label>
+                <select id="social_platform" name="social_platform">
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="X (Twitter)">X (Twitter)</option>
+                  <option value="Threads">Threads</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="social_handle" data-i18n="lbl_soc_user">Username / Link profil</label>
+                <input type="text" id="social_handle" name="social_handle" placeholder="@username atau link profil" data-i18n-ph="ph_soc_user" required>
+                <div class="social-preview" id="social-preview"></div>
+                <div class="err" id="err-social_handle" data-i18n="err_soc_user">Isi username atau tautan akun media sosial yang valid.</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ktp_file"><span data-i18n="lbl_ktp">Foto KTP / Paspor</span> <span class="hint" data-i18n="hint_ktp">(disimpan aman di folder privat Google Drive kami)</span></label>
+              <div class="upload-box">
+                <div class="upload-actions">
+                  <label class="upload-btn" for="ktp_file">
+                    <span>📷</span> <span data-i18n="btn_ktp_pick">Ambil Foto / Pilih File KTP</span>
+                  </label>
+                  <input type="file" id="ktp_file" accept="image/*" capture="environment" style="display:none">
+                  <span class="hint" data-i18n="hint_ktp_fmt">Format JPG/PNG, otomatis dikompres</span>
+                </div>
+                <div class="ktp-preview" id="ktp-preview">
+                  <img id="ktp-thumb" src="" alt="Pratinjau KTP">
+                  <div class="ktp-info">
+                    <b data-i18n="ktp_ready">✓ Foto KTP siap diunggah</b>
+                    <span id="ktp-filename">ktp.jpg</span>
+                  </div>
+                  <button type="button" class="btn-ghost" id="ktp-clear" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:12px;cursor:pointer" data-i18n="btn_ktp_clear">Hapus</button>
+                </div>
+              </div>
+              <div class="err" id="err-ktp_file" data-i18n="err_ktp">Silakan ambil atau unggah foto KTP/Paspor untuk verifikasi.</div>
+            </div>
+
+            <div class="field">
+              <label for="notes"><span data-i18n="lbl_notes">Catatan</span> <span class="hint" data-i18n="hint_optional">(opsional)</span></label>
+              <textarea id="notes" name="notes" placeholder="Misal: butuh child seat, rute luar kota, jam kembali" data-i18n-ph="ph_notes"></textarea>
+            </div>
+          </form>
+
+          <aside class="summary" aria-live="polite">
+            <div id="summary-box">
+              <h3 data-i18n="sum_title">Ringkasan</h3>
+              <div class="sum-line"><span data-i18n="sum_vehicle">Kendaraan</span><span id="s-vehicle">—</span></div>
+              <div class="sum-line"><span data-i18n="sum_days">Durasi</span><span id="s-days">—</span></div>
+              <div class="sum-line"><span data-i18n="sum_base">Harga sewa</span><span id="s-base">—</span></div>
+              <div class="sum-line"><span data-i18n="sum_dest">Tujuan</span><span id="s-dest">Dalam kota Malang</span></div>
+              <div class="sum-line"><span data-i18n="sum_driver">Supir</span><span id="s-driver">Tidak</span></div>
+              <div class="sum-line"><span data-i18n="sum_delivery">Antar-jemput</span><span id="s-delivery">Tidak</span></div>
+              <div class="sum-total">
+                <div><small data-i18n="sum_total_lbl">Estimasi total</small></div>
+                <b id="s-total">Rp 0</b>
+              </div>
+              <p class="note" data-i18n="sum_note">Estimasi belum termasuk biaya BBM, toll, parkir, dan denda. Jumlah total akan dikonfirmasi bersama tim kami. Jika anda membutuhkan sewa kendaraan all in (include driver, BBM) silahkan melakukan pesanan melalui menu Multi-Unit/All in.</p>
+              <p class="note" id="dest-note" style="display:none;color:var(--accent)" data-i18n-html="sum_quote_note">Untuk perjalanan luar provinsi dengan supir, silakan <a id="dest-wa" href="#" target="_blank" rel="noopener" style="color:var(--accent)">hubungi kami lewat WhatsApp</a>. Kami siapkan penawarannya.</p>
+              <button class="btn btn-accent submit" type="submit" form="booking-form" id="submit-btn" data-i18n="btn_submit">Kirim permintaan pesanan</button>
+              <div class="submit-msg bad" id="submit-msg" role="alert"></div>
+            </div>
+            <div class="done" id="done-box">
+              <div class="eyebrow" style="color:rgba(255,255,255,.7)" data-i18n="done_eyebrow">Permintaan terkirim</div>
+              <div class="code" id="done-code">NT000000</div>
+              <p><span data-i18n="done_thanks">Terima kasih,</span> <span id="done-name"></span>. <span data-i18n="done_desc">Data dan foto KTP Anda sudah kami terima. Operator kami akan memverifikasi dan mengirim invoice via WhatsApp.</span></p>
+              <a class="btn" id="done-wa" href="#" target="_blank" rel="noopener" data-i18n="done_wa_btn">Kirim detail ke WhatsApp kami</a>
+              <button class="btn btn-ghost" type="button" id="new-booking" data-i18n="done_new_btn">Buat pesanan lain</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYARAT & KETENTUAN -->
+    <section class="block" id="aturan">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-i18n="rules_eyebrow">Syarat & ketentuan</div>
+            <h2 data-i18n="rules_title">Yang perlu disiapkan</h2>
+          </div>
+        </div>
+        <div class="rules">
+          <div class="rule-card">
+            <h3 data-i18n="doc_title">Dokumen</h3>
+            <ul>
+              <li data-i18n="doc_1">KTP asli penyewa (foto diunggah saat booking)</li>
+              <li data-i18n="doc_2">SIM A atau SIM B1 yang masih berlaku (untuk lepas kunci)</li>
+              <li data-i18n="doc_3">Akun media sosial aktif & nomor WhatsApp untuk verifikasi</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h3 data-i18n="term_title">Ketentuan sewa</h3>
+            <ul>
+              <li data-i18n="term_1">Durasi dihitung per hari, tanggal ambil dan kembali sama-sama dihitung</li>
+              <li data-i18n="term_2">Bensin dikembalikan dalam kondisi yang sama saat diambil</li>
+              <li data-i18n="term_3">Keterlambatan kembali dikenakan biaya per jam sesuai kesepakatan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- POPUP PENAWARAN MANUAL WHATSAPP (LUAR PROVINSI) -->
+  <div class="modal" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+    <div class="quote-modal-box">
+      <div class="eyebrow" style="color:var(--accent)" data-i18n="qm_eyebrow">Penawaran Manual</div>
+      <h3 id="quote-modal-title" data-i18n="qm_title">Tujuan Luar Provinsi</h3>
+      <p data-i18n="qm_desc">Masukkan kota atau provinsi tujuan Anda untuk mendapatkan penawaran harga terbaik melalui WhatsApp.</p>
+      <div class="field" style="margin-bottom:0">
+        <label for="qm_city" data-i18n="lbl_dest_city">Kota / provinsi tujuan</label>
+        <input type="text" id="qm_city" placeholder="Misal: Yogyakarta, Bali, Jakarta" data-i18n-ph="ph_dest_city">
+        <div class="err" id="err-qm_city" data-i18n="err_qm_city">Mohon masukkan kota tujuan terlebih dahulu.</div>
+      </div>
+      <div class="quote-modal-actions">
+        <button type="button" class="btn btn-ghost" id="qm-cancel" data-i18n="btn_close">Tutup</button>
+        <button type="button" class="btn" id="qm-send" style="background:#25D366;border-color:#25D366;color:#0d1f14" data-i18n="qm_send">Lanjut ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL UNTUK FOTO / VIDEO PORTOFOLIO -->
+  <div class="modal" id="port-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-foot">
+        <span id="modal-caption" style="font-weight:500;font-size:15px"></span>
+        <button type="button" class="modal-close" id="modal-close" data-i18n="btn_close">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="logo" href="#top">ngalam<span>trans</span></a>
+          <p data-i18n="foot_desc">Rental mobil lepas kunci dan dengan supir untuk perjalanan harian, luar kota, dan acara.</p>
+        </div>
+        <div>
+          <h4 data-i18n="foot_nav">Navigasi</h4>
+          <a href="#armada" data-i18n="nav_fleet">Armada</a>
+          <a href="#portofolio" data-i18n="nav_port">Portofolio</a>
+          <a href="#ulasan" data-i18n="nav_rev">Ulasan</a>
+          <a href="#pesan" data-i18n="book_title">Pesan kendaraan</a>
+        </div>
+        <div>
+          <h4 data-i18n="foot_contact">Hubungi kami</h4>
+          <a href="https://wa.me/628111013222" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="#pesan" data-i18n="foot_form">Formulir pemesanan</a>
+        </div>
+      </div>
+      <div class="copy" data-i18n="foot_copy">© 2026 ngalamtrans. Semua hak dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  // =========================================================================
+  // KONFIGURASI UTAMA
+  // =========================================================================
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxR449dRnWXAU-2nzHpLgroBIsg4iwW_lbMslH9wzV51zBOeU9jScTXlO8PzYzQBLgh/exec";
+  const WA_NUMBER = "628111013222";
+
+  // Fallback data awal sebelum folder Google Drive selesai dimuat
+  const DEFAULT_CATEGORIES = [
+    {
+      catId: "hatch",
+      catLabel: { id: "Hatchback · City Car", en: "Hatchback · City Car" },
+      trans: { id: "Manual atau Matic", en: "Manual or Automatic" },
+      driverOnly: false,
+      items: [
+        { uid: "hatch_0", name: "Hatchback", seats: 5, price: 300000, driverOnly: false,
+          img: "https://drive.google.com/thumbnail?id=1SxaCrvmKwY0f7p7IKaOXp6-XrkijCFIX&sz=w1200" }
+      ]
+    },
+    {
+      catId: "mpv",
+      catLabel: { id: "MPV · Keluarga", en: "MPV · Family" },
+      trans: { id: "Manual atau Matic", en: "Manual or Automatic" },
+      driverOnly: false,
+      items: [
+        { uid: "mpv_0", name: "MPV", seats: 7, price: 450000, driverOnly: false,
+          img: "https://drive.google.com/thumbnail?id=1ZWRZTrSTKDjTcpcfuNu0PSuI4zpXnor9&sz=w1200" }
+      ]
+    },
+    {
+      catId: "exec",
+      catLabel: { id: "Luxury · Executive", en: "Luxury · Executive" },
+      trans: { id: "Dengan supir saja", en: "With driver only" },
+      driverOnly: true,
+      items: [
+        { uid: "exec_0", name: "Luxury", seats: 5, price: 3500000, driverOnly: true,
+          img: "https://drive.google.com/thumbnail?id=12dTiJC4xRqP9dw-idWTWOXo-Uuufqeik&sz=w1200" }
+      ]
+    },
+    {
+      catId: "minibus",
+      catLabel: { id: "Minibus · 7+ Seater", en: "Minibus · 7+ Seater" },
+      trans: { id: "Dengan supir saja", en: "With driver only" },
+      driverOnly: true,
+      items: [
+        { uid: "minibus_0", name: "Minibus", seats: "7+", price: 1100000, driverOnly: true,
+          img: "https://drive.google.com/thumbnail?id=1cC5qjBw0FMaynSRslHRUaSTjZebipgFl&sz=w1200" }
+      ]
+    }
+  ];
+
+  const DEFAULT_REVIEWS = [
+    {
+      name: "Budi Santoso", origin: "Surabaya", vehicle: "Toyota Innova Reborn", rating: 5,
+      text_id: "Unit sangat bersih, wangi, dan terawat. Penjemputan di Stasiun Malang tepat waktu.",
+      text_en: "Very clean, fresh, and well-maintained car. Pick-up at Malang Train Station was right on time."
+    },
+    {
+      name: "Sarah Jenkins", origin: "Melbourne / DFAT", vehicle: "Toyota Alphard", rating: 5,
+      text_id: "Pelayanan profesional untuk perjalanan dinas di Malang dan Batu. Supir sangat menguasai rute.",
+      text_en: "Professional service for our business trip in Malang and Batu. The driver knew every route well."
+    },
+    {
+      name: "Rina Wijaya", origin: "Jakarta", vehicle: "Toyota Hiace Premio", rating: 5,
+      text_id: "Perjalanan keluarga ke Bromo jadi nyaman dan aman. Admin responsif sejak awal booking.",
+      text_en: "Our family trip to Bromo was comfortable and safe. Responsive admin from the initial booking."
+    }
+  ];
+
+  let categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+  let activeSlideIdx = { hatch: 0, mpv: 0, exec: 0, minibus: 0 };
+  let flatUnits = [];
+  let portfolioItems = [];
+  let reviewItems = DEFAULT_REVIEWS;
+
+  // =========================================================================
+  // KAMUS TERJEMAHAN (ID & EN)
+  // =========================================================================
+  const I18N = {
+    id: {
+      page_title: "ngalamtrans — Sewa Mobil Lepas Kunci & Dengan Supir",
+      nav_fleet: "Armada", nav_how: "Cara sewa", nav_port: "Portofolio", nav_rev: "Ulasan", nav_terms: "Syarat", nav_cta: "Pesan sekarang",
+      hero_eyebrow: "Rental mobil · Jawa Timur",
+      hero_title: "Sewa mobil, <em>jalan</em> tanpa ribet.",
+      hero_lead: "Lepas kunci atau dengan supir, untuk harian sampai mingguan. Pilih mobil, isi formulir singkat, dan tim kami konfirmasi lewat WhatsApp.",
+      hero_btn_book: "Pesan sekarang", hero_btn_fleet: "Lihat armada",
+      hero_pt1: "Armada terawat", hero_pt2: "Harga jelas, tanpa biaya tersembunyi", hero_pt3: "Antar-jemput tersedia",
+      hero_tag_price: "Mulai IDR300k", hero_tag_sub: "per hari, city car",
+      fleet_eyebrow: "Armada kami",
+      fleet_title: "Pilih yang pas<br>untuk perjalananmu",
+      fleet_desc: "Geser foto pada setiap kategori untuk melihat pilihan tipe mobil dan tarif sewa masing-masing.",
+      card_seats: "kursi", card_from: "Tarif", card_per_day: "per hari", card_pick: "Pilih",
+      how_eyebrow: "Cara sewa", how_title: "Tiga langkah,<br>selesai hari ini",
+      step1_title: "Pilih mobil", step1_desc: "Tentukan kendaraan dan tanggal sewa. Total harga langsung terhitung di formulir.",
+      step2_title: "Isi formulir", step2_desc: "Lengkapi data diri, unggah foto KTP, akun media sosial, dan detail penjemputan.",
+      step3_title: "Verifikasi & jalan", step3_desc: "Operator memverifikasi data Anda dan mengirimkan invoice serta jadwal konfirmasi.",
+      port_eyebrow: "Portofolio pelayanan", port_title: "Dokumentasi perjalanan<br>& tamu kami",
+      port_desc: "Momen pendampingan wisata, perjalanan dinas VIP, dan layanan transportasi di Jawa Timur.",
+      port_empty: "Dokumentasi perjalanan sedang diperbarui.",
+      port_video_tag: "Video", port_photo_tag: "Foto", btn_close: "Tutup",
+      rev_eyebrow: "Ulasan pelanggan", rev_title: "Kata mereka yang<br>sudah jalan bersama kami",
+      rev_desc: "Pengalaman nyata penyewa lepas kunci, keluarga, hingga tamu korporasi.",
+      book_eyebrow: "Menu pemesanan", book_title: "Pesan kendaraan",
+      book_desc: "Pesanan ini adalah permintaan booking. Operator kami akan memverifikasi data dan mengirimkan invoice resmi.",
+      lbl_vehicle: "Pilih kendaraan", opt_vehicle_empty: "— Pilih kendaraan —", err_vehicle: "Silakan pilih kendaraan.",
+      lbl_dest: "Tujuan", hint_homebase: "Home base kami di Kota Malang",
+      opt_dest_kota: "Dalam kota Malang", opt_dest_jatim: "Luar kota, Jawa Timur", opt_dest_luar: "Luar provinsi",
+      lbl_dest_city: "Kota / provinsi tujuan", ph_dest_city: "Misal: Yogyakarta, Bali, Jakarta", hint_dest_city: "Masukkan kota tujuan untuk memudahkan tim kami menyiapkan penawaran via WhatsApp.",
+      hint_driver_fee: "Biaya supir: dalam kota Rp 200.000 per hari · luar kota Jatim Rp 250.000 per hari",
+      lbl_trans: "Transmisi",
+      opt_matic: "Matic", opt_matic_sub: "Lebih mudah di kota",
+      opt_manual: "Manual", opt_manual_sub: "Lebih hemat bahan bakar",
+      lbl_pickup_date: "Tanggal ambil", err_pickup_date: "Pilih tanggal ambil.",
+      lbl_return_date: "Tanggal kembali", err_return_date: "Tanggal kembali tidak boleh sebelum tanggal ambil.",
+      lbl_pickup_time: "Jam ambil",
+      lbl_service: "Jenis sewa",
+      opt_self: "Lepas kunci", opt_self_sub: "Anda yang menyetir",
+      opt_driver: "Dengan supir", opt_driver_sub: "Supir profesional",
+      lbl_handover: "Lokasi serah terima",
+      opt_office: "Ambil di kantor", opt_office_sub: "Gratis",
+      opt_delivery: "Antar-jemput", opt_delivery_sub: "Diantar ke alamat Anda",
+      lbl_point: "Titik jemput", opt_point_empty: "— Pilih titik jemput —",
+      opt_st_malang: "Stasiun KA Malang", opt_st_surabaya: "Stasiun KA Surabaya",
+      opt_bdr_malang: "Bandara ABD Saleh", opt_bdr_surabaya: "Bandara Juanda",
+      opt_hotel: "Hotel", opt_home: "Rumah", err_point: "Pilih titik jemput.",
+      lbl_zone: "Wilayah antar-jemput", opt_zone_empty: "— Pilih wilayah —",
+      opt_zone_malang: "Kota Malang & Batu (Rp 100.000)", opt_zone_surabaya: "Surabaya (Rp 300.000)",
+      err_zone: "Pilih wilayah untuk antar-jemput.",
+      lbl_hotel_name: "Nama hotel", ph_hotel_name: "Nama hotel", err_hotel_name: "Isi nama hotel.",
+      lbl_room_number: "Nomor kamar", ph_room_number: "Misal: 307", err_room_number: "Isi nomor kamar.",
+      lbl_driver_pickup: "Alamat penjemputan / Pinpoint Google Maps", ph_driver_pickup: "Isi alamat lengkap penjemputan atau tempel tautan pinpoint Google Maps", err_driver_pickup: "Isi alamat penjemputan atau tautan pinpoint Google Maps.", sum_driver_pickup: "Penjemputan",
+      lbl_address: "Detail alamat", lbl_addr_home: "Alamat lengkap", lbl_addr_hotel: "Alamat hotel (opsional)",
+      lbl_addr_transit: "Nomor kereta atau penerbangan (opsional)",
+      ph_address: "Jalan, nomor, kelurahan, kota, atau detail lain", err_address: "Isi alamat lengkap untuk antar-jemput.",
+      lbl_name: "Nama lengkap", ph_name: "Sesuai KTP", err_name: "Nama wajib diisi.",
+      lbl_phone: "Nomor WhatsApp", err_phone: "Isi nomor WhatsApp yang aktif (minimal 9 digit).",
+      lbl_soc_plat: "Akun media sosial", lbl_soc_user: "Username / Link profil", ph_soc_user: "@username atau link profil",
+      err_soc_user: "Isi username atau tautan akun media sosial yang valid.",
+      lbl_ktp: "Foto KTP / Paspor", hint_ktp: "(disimpan aman di folder privat Google Drive kami)",
+      btn_ktp_pick: "Ambil Foto / Pilih File KTP", hint_ktp_fmt: "Format JPG/PNG, otomatis dikompres",
+      ktp_ready: "✓ Foto KTP siap diunggah", btn_ktp_clear: "Hapus",
+      err_ktp: "Silakan ambil atau unggah foto KTP/Paspor untuk verifikasi.",
+      lbl_notes: "Catatan", hint_optional: "(opsional)", ph_notes: "Misal: butuh child seat, rute luar kota, jam kembali",
+      sum_title: "Ringkasan", sum_vehicle: "Kendaraan", sum_days: "Durasi", sum_base: "Harga sewa",
+      sum_dest: "Tujuan", sum_driver: "Supir", sum_delivery: "Antar-jemput", sum_total_lbl: "Estimasi total",
+      sum_days_unit: "hari", sum_yes: "Ya", sum_no: "Tidak", sum_included: "Termasuk", sum_contact: "Hubungi kami",
+      sum_pick_zone: "Pilih wilayah", sum_pick_point: "Pilih titik jemput",
+      sum_note: "Estimasi belum termasuk biaya BBM, toll, parkir, dan denda. Jumlah total akan dikonfirmasi bersama tim kami. Jika anda membutuhkan sewa kendaraan all in (include driver, BBM) silahkan melakukan pesanan melalui menu Multi-Unit/All in.",
+      sum_quote_note: 'Untuk perjalanan luar provinsi dengan supir, silakan <a id="dest-wa" href="#" target="_blank" rel="noopener" style="color:var(--accent)">hubungi kami lewat WhatsApp</a>. Kami siapkan penawarannya.',
+      btn_submit: "Kirim permintaan pesanan", btn_submitting: "Mengunggah KTP & menyimpan...",
+      err_submit: "Maaf, terjadi gangguan koneksi saat menyimpan pesanan. Silakan coba lagi atau hubungi WhatsApp kami.",
+      done_eyebrow: "Permintaan terkirim", done_thanks: "Terima kasih,",
+      done_desc: "Data dan foto KTP Anda sudah kami terima. Operator kami akan memverifikasi dan mengirim invoice via WhatsApp.",
+      done_wa_btn: "Kirim detail ke WhatsApp kami", done_new_btn: "Buat pesanan lain",
+      rules_eyebrow: "Syarat & ketentuan", rules_title: "Yang perlu disiapkan",
+      doc_title: "Dokumen",
+      doc_1: "KTP asli penyewa (foto diunggah saat booking)",
+      doc_2: "SIM A atau SIM B1 yang masih berlaku (untuk lepas kunci)",
+      doc_3: "Akun media sosial aktif & nomor WhatsApp untuk verifikasi",
+      term_title: "Ketentuan sewa",
+      term_1: "Durasi dihitung per hari, tanggal ambil dan kembali sama-sama dihitung",
+      term_2: "Bensin dikembalikan dalam kondisi yang sama saat diambil",
+      term_3: "Keterlambatan kembali dikenakan biaya per jam sesuai kesepakatan",
+      foot_desc: "Rental mobil lepas kunci dan dengan supir untuk perjalanan harian, luar kota, dan acara.",
+      foot_nav: "Navigasi", foot_contact: "Hubungi kami", foot_form: "Formulir pemesanan",
+      foot_copy: "© 2026 ngalamtrans. Semua hak dilindungi.",
+      wa_quote_msg: "Halo ngalamtrans, saya mau tanya sewa dengan supir untuk tujuan luar provinsi.",
+      qm_eyebrow: "Penawaran Manual", qm_title: "Tujuan Luar Provinsi", qm_desc: "Masukkan kota atau provinsi tujuan Anda untuk mendapatkan penawaran harga terbaik melalui WhatsApp.", qm_send: "Lanjut ke WhatsApp", err_qm_city: "Mohon masukkan kota tujuan terlebih dahulu."
+    },
+    en: {
+      page_title: "ngalamtrans — Self-Drive & Chauffeur Car Rental",
+      nav_fleet: "Fleet", nav_how: "How it works", nav_port: "Portfolio", nav_rev: "Reviews", nav_terms: "Terms", nav_cta: "Book now",
+      hero_eyebrow: "Car Rental · East Java",
+      hero_title: "Rent a car, <em>drive</em> hassle-free.",
+      hero_lead: "Self-drive or with a professional driver, from daily to weekly trips. Pick a car, fill out a quick form, and our team will confirm via WhatsApp.",
+      hero_btn_book: "Book now", hero_btn_fleet: "View fleet",
+      hero_pt1: "Well-maintained fleet", hero_pt2: "Transparent pricing, no hidden fees", hero_pt3: "Pick-up & drop-off available",
+      hero_tag_price: "From IDR300k", hero_tag_sub: "per day, city car",
+      fleet_eyebrow: "Our fleet",
+      fleet_title: "Choose the right ride<br>for your journey",
+      fleet_desc: "Swipe photos on each category card to browse available car models and their daily rental rates.",
+      card_seats: "seats", card_from: "Rate", card_per_day: "per day", card_pick: "Select",
+      how_eyebrow: "How it works", how_title: "Three steps,<br>ready today",
+      step1_title: "Choose a car", step1_desc: "Select your vehicle and rental dates. Total cost is calculated automatically in the form.",
+      step2_title: "Fill out the form", step2_desc: "Enter your details, upload ID photo, social media account, and pick-up location.",
+      step3_title: "Verify & drive", step3_desc: "Our operator verifies your details and sends an official invoice & confirmation schedule.",
+      port_eyebrow: "Service portfolio", port_title: "Our trips &<br>client highlights",
+      port_desc: "Moments from private tours, VIP delegations, and transportation services across East Java.",
+      port_empty: "Portfolio gallery is being updated.",
+      port_video_tag: "Video", port_photo_tag: "Photo", btn_close: "Close",
+      rev_eyebrow: "Customer reviews", rev_title: "What our clients say<br>about riding with us",
+      rev_desc: "Real feedback from self-drive travelers, families, and corporate guests.",
+      book_eyebrow: "Booking menu", book_title: "Book a vehicle",
+      book_desc: "This is a booking request. Our operator will verify your details and send an official invoice.",
+      lbl_vehicle: "Select vehicle", opt_vehicle_empty: "— Select a vehicle —", err_vehicle: "Please select a vehicle.",
+      lbl_dest: "Destination", hint_homebase: "Our home base is in Malang City",
+      opt_dest_kota: "Within Malang City", opt_dest_jatim: "Out of town, East Java", opt_dest_luar: "Outside East Java province",
+      lbl_dest_city: "Destination city / province", ph_dest_city: "e.g. Yogyakarta, Bali, Jakarta", hint_dest_city: "Enter your destination city so our team can prepare a custom quote via WhatsApp.",
+      hint_driver_fee: "Driver fee: Malang city IDR 200,000/day · East Java out-of-town IDR 250,000/day",
+      lbl_trans: "Transmission",
+      opt_matic: "Automatic", opt_matic_sub: "Easier for city driving",
+      opt_manual: "Manual", opt_manual_sub: "More fuel-efficient",
+      lbl_pickup_date: "Pick-up date", err_pickup_date: "Please choose a pick-up date.",
+      lbl_return_date: "Return date", err_return_date: "Return date cannot be earlier than pick-up date.",
+      lbl_pickup_time: "Pick-up time",
+      lbl_service: "Rental type",
+      opt_self: "Self-drive", opt_self_sub: "You drive the car",
+      opt_driver: "With driver", opt_driver_sub: "Professional chauffeur",
+      lbl_handover: "Handover location",
+      opt_office: "Office pick-up", opt_office_sub: "Free",
+      opt_delivery: "Delivery / Pick-up", opt_delivery_sub: "Delivered to your address",
+      lbl_point: "Pick-up point", opt_point_empty: "— Select pick-up point —",
+      opt_st_malang: "Malang Train Station", opt_st_surabaya: "Surabaya Train Station",
+      opt_bdr_malang: "ABD Saleh Airport (Malang)", opt_bdr_surabaya: "Juanda Airport (Surabaya)",
+      opt_hotel: "Hotel", opt_home: "House / Residence", err_point: "Please select a pick-up point.",
+      lbl_zone: "Delivery area", opt_zone_empty: "— Select area —",
+      opt_zone_malang: "Malang & Batu City (IDR 100,000)", opt_zone_surabaya: "Surabaya (IDR 300,000)",
+      err_zone: "Please select a delivery area.",
+      lbl_hotel_name: "Hotel name", ph_hotel_name: "Hotel name", err_hotel_name: "Please enter the hotel name.",
+      lbl_room_number: "Room number", ph_room_number: "e.g. 307", err_room_number: "Please enter your room number.",
+      lbl_driver_pickup: "Pick-up address / Google Maps pinpoint", ph_driver_pickup: "Enter full pick-up address or paste Google Maps pinpoint link", err_driver_pickup: "Please enter pick-up address or Google Maps pinpoint link.", sum_driver_pickup: "Pick-up",
+      lbl_address: "Address details", lbl_addr_home: "Full address", lbl_addr_hotel: "Hotel address (optional)",
+      lbl_addr_transit: "Train or flight number (optional)",
+      ph_address: "Street, number, district, city, or other details", err_address: "Please enter the full address for delivery.",
+      lbl_name: "Full name", ph_name: "As shown on ID / Passport", err_name: "Full name is required.",
+      lbl_phone: "WhatsApp number", err_phone: "Please enter an active WhatsApp number (min. 9 digits).",
+      lbl_soc_plat: "Social media account", lbl_soc_user: "Username / Profile link", ph_soc_user: "@username or profile URL",
+      err_soc_user: "Please enter a valid social media username or profile link.",
+      lbl_ktp: "ID Card / Passport Photo", hint_ktp: "(stored securely in our private Google Drive folder)",
+      btn_ktp_pick: "Take Photo / Choose ID File", hint_ktp_fmt: "JPG/PNG format, auto-compressed",
+      ktp_ready: "✓ ID photo ready to upload", btn_ktp_clear: "Remove",
+      err_ktp: "Please take or upload your ID Card / Passport photo for verification.",
+      lbl_notes: "Notes", hint_optional: "(optional)", ph_notes: "e.g. need child seat, out-of-town route, return time",
+      sum_title: "Summary", sum_vehicle: "Vehicle", sum_days: "Duration", sum_base: "Rental rate",
+      sum_dest: "Destination", sum_driver: "Driver", sum_delivery: "Delivery", sum_total_lbl: "Estimated total",
+      sum_days_unit: "days", sum_yes: "Yes", sum_no: "No", sum_included: "Included", sum_contact: "Contact us",
+      sum_pick_zone: "Select area", sum_pick_point: "Select pick-up point",
+      sum_note: "Estimate excludes fuel, tolls, parking, and overtime fees. Final total will be confirmed with our team. If you need an all-in rental (including driver and fuel), please book via the Multi-Unit/All-In menu.",
+      sum_quote_note: 'For out-of-province trips with a driver, please <a id="dest-wa" href="#" target="_blank" rel="noopener" style="color:var(--accent)">contact us via WhatsApp</a>. We will prepare a custom quote.',
+      btn_submit: "Submit booking request", btn_submitting: "Uploading ID & saving...",
+      err_submit: "Sorry, a connection error occurred while saving your booking. Please try again or message us on WhatsApp.",
+      done_eyebrow: "Request sent", done_thanks: "Thank you,",
+      done_desc: "Your booking details and ID photo have been received. Our operator will verify and send your invoice via WhatsApp.",
+      done_wa_btn: "Send details to our WhatsApp", done_new_btn: "Make another booking",
+      rules_eyebrow: "Terms & conditions", rules_title: "What to prepare",
+      doc_title: "Required documents",
+      doc_1: "Original ID card (KTP) or Passport (photo uploaded during booking)",
+      doc_2: "Valid Indonesian SIM A/B1 or International Driving Permit (for self-drive)",
+      doc_3: "Active social media account & WhatsApp number for verification",
+      term_title: "Rental terms",
+      term_1: "Duration is billed per calendar day (both pick-up and return dates are counted)",
+      term_2: "Fuel must be returned at the same level as when picked up",
+      term_3: "Late returns are subject to an agreed hourly overtime fee",
+      foot_desc: "Self-drive and chauffeur-driven car rentals for daily commutes, out-of-town trips, and events.",
+      foot_nav: "Navigation", foot_contact: "Contact us", foot_form: "Booking form",
+      foot_copy: "© 2026 ngalamtrans. All rights reserved.",
+      wa_quote_msg: "Hello ngalamtrans, I would like to inquire about a chauffeur-driven rental outside East Java province.",
+      qm_eyebrow: "Custom Quote", qm_title: "Outside East Java", qm_desc: "Enter your destination city or province to receive a custom price quote via WhatsApp.", qm_send: "Continue to WhatsApp", err_qm_city: "Please enter your destination city first."
+    }
+  };
+
+  let curLang = localStorage.getItem("nt_lang") === "en" ? "en" : "id";
+  const t = (key) => (I18N[curLang] && I18N[curLang][key]) || I18N.id[key] || key;
+
+  const DRIVER_FEES = { kota: 200000, jatim: 250000, luar: null };
+  const DRIVER_SURCHARGE = { minibus: { kota: 50000, jatim: 50000 }, exec: { kota: 200000, jatim: 300000 } };
+  const DEST_LABEL = {
+    id: { kota: "Dalam kota Malang", jatim: "Luar kota, Jawa Timur", luar: "Luar provinsi" },
+    en: { kota: "Within Malang City", jatim: "Out of town, East Java", luar: "Outside East Java province" }
+  };
+  const ZONE_FEE = { malang: 100000, surabaya: 300000 };
+  const ZONE_LABEL = { malang: "Malang & Batu", surabaya: "Surabaya" };
+  const POINT_ZONE = { st_malang: "malang", bdr_malang: "malang", st_surabaya: "surabaya", bdr_surabaya: "surabaya" };
+
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n) => (curLang === "en" ? "IDR " : "Rp ") + Math.round(n).toLocaleString("id-ID");
+  const form = $("#booking-form");
+  const vehicleSel = $("#vehicle");
+  const pickup = $("#pickup_date"), ret = $("#return_date");
+
+  function rebuildFlatUnits() {
+    flatUnits = [];
+    categories.forEach(cat => {
+      cat.items.forEach((item, idx) => {
+        flatUnits.push({
+          uid: item.uid || `${cat.catId}_${idx}`,
+          catId: cat.catId,
+          catLabel: cat.catLabel[curLang],
+          name: item.name,
+          seats: item.seats,
+          price: item.price,
+          driverOnly: !!cat.driverOnly
+        });
+      });
+    });
+  }
+
+  function updateCardDisplay(catId) {
+    const cat = categories.find(c => c.catId === catId);
+    if (!cat) return;
+    const idx = activeSlideIdx[catId] || 0;
+    const item = cat.items[idx] || cat.items[0];
+    const card = document.querySelector(`.car[data-cat="${catId}"]`);
+    if (!card || !item) return;
+
+    const track = card.querySelector(".slides");
+    if (track) track.style.transform = `translateX(-${idx * 100}%)`;
+    card.querySelectorAll(".slide-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+
+    const badge = card.querySelector(".slide-badge");
+    if (badge) badge.textContent = `${idx + 1} / ${cat.items.length}`;
+
+    card.querySelector(".car-name").textContent = item.name;
+    card.querySelector(".car-seats").textContent = `${item.seats} ${t("card_seats")}`;
+    card.querySelector(".car-price").textContent = fmt(item.price);
+    card.querySelector("[data-pick]").dataset.pick = item.uid;
+  }
+
+  function renderFleetAndSelect() {
+    rebuildFlatUnits();
+    const selectedVal = vehicleSel.value;
+
+    $("#fleet").innerHTML = categories.map(cat => {
+      const idx = Math.min(activeSlideIdx[cat.catId] || 0, cat.items.length - 1);
+      activeSlideIdx[cat.catId] = idx;
+      const cur = cat.items[idx];
+      const multi = cat.items.length > 1;
+
+      const slidesHtml = cat.items.map(it => `
+        <div class="slide">
+          <img src="${it.img}" alt="${it.name}" loading="lazy">
+        </div>`).join("");
+
+      const controlsHtml = multi ? `
+        <span class="slide-badge">${idx + 1} / ${cat.items.length}</span>
+        <button type="button" class="slide-arrow prev" data-nav="-1" data-cat="${cat.catId}" aria-label="Previous">‹</button>
+        <button type="button" class="slide-arrow next" data-nav="1" data-cat="${cat.catId}" aria-label="Next">›</button>
+        <div class="slide-dots">
+          ${cat.items.map((_, i) => `<button type="button" class="slide-dot ${i === idx ? "active" : ""}" data-dot="${i}" data-cat="${cat.catId}" aria-label="Slide ${i + 1}"></button>`).join("")}
+        </div>` : "";
+
+      return `
+      <article class="car" data-cat="${cat.catId}">
+        <div class="pic">
+          <div class="slides" style="transform:translateX(-${idx * 100}%)">${slidesHtml}</div>
+          ${controlsHtml}
+        </div>
+        <div class="body">
+          <div class="cls">${cat.catLabel[curLang]}</div>
+          <h3 class="car-name">${cur.name}</h3>
+          <div class="specs">
+            <span class="car-seats">${cur.seats} ${t("card_seats")}</span>
+            <span>${cat.trans[curLang]}</span>
+          </div>
+          <div class="price">
+            <div><small>${t("card_from")}</small><b class="car-price">${fmt(cur.price)}</b><small>${t("card_per_day")}</small></div>
+            <button class="btn" type="button" data-pick="${cur.uid}">${t("card_pick")}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    vehicleSel.innerHTML = `<option value="">${t("opt_vehicle_empty")}</option>` +
+      flatUnits.map(u => `<option value="${u.uid}">${u.name} (${u.seats} ${t("card_seats")}) · ${fmt(u.price)}/${curLang === "en" ? "day" : "hari"}</option>`).join("");
+    if (flatUnits.some(u => u.uid === selectedVal)) vehicleSel.value = selectedVal;
+
+    // Event listener tombol panah & dots slider
+    document.querySelectorAll(".slide-arrow").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const catId = btn.dataset.cat;
+        const cat = categories.find(c => c.catId === catId);
+        const dir = Number(btn.dataset.nav);
+        activeSlideIdx[catId] = ((activeSlideIdx[catId] || 0) + dir + cat.items.length) % cat.items.length;
+        updateCardDisplay(catId);
+      });
+    });
+
+    document.querySelectorAll(".slide-dot").forEach(dot => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const catId = dot.dataset.cat;
+        activeSlideIdx[catId] = Number(dot.dataset.dot);
+        updateCardDisplay(catId);
+      });
+    });
+
+    // Touch swipe di mobile untuk setiap slider
+    document.querySelectorAll(".car .pic").forEach(pic => {
+      let startX = 0;
+      pic.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+      pic.addEventListener("touchend", e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) < 35) return;
+        const catId = pic.closest(".car").dataset.cat;
+        const cat = categories.find(c => c.catId === catId);
+        if (!cat || cat.items.length < 2) return;
+        const dir = diff > 0 ? 1 : -1;
+        activeSlideIdx[catId] = ((activeSlideIdx[catId] || 0) + dir + cat.items.length) % cat.items.length;
+        updateCardDisplay(catId);
+      }, { passive: true });
+    });
+
+    document.querySelectorAll("[data-pick]").forEach(btn => btn.addEventListener("click", () => {
+      vehicleSel.value = btn.dataset.pick;
+      clearErr("vehicle");
+      update();
+      document.querySelector("#pesan").scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  function renderPortfolio() {
+    const grid = $("#portfolio-grid");
+    if (!portfolioItems.length) {
+      grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">${t("port_empty")}</div>`;
+      return;
+    }
+    grid.innerHTML = portfolioItems.map((p, idx) => `
+      <div class="port-item" data-port-idx="${idx}">
+        <img src="${p.thumb}" alt="${p.caption}" loading="lazy">
+        ${p.type === "video" ? `<div class="port-play">▶</div>` : ""}
+        <div class="port-cap">
+          <span>${p.caption}</span>
+          <span class="port-type">${p.type === "video" ? t("port_video_tag") : t("port_photo_tag")}</span>
+        </div>
+      </div>`).join("");
+
+    grid.querySelectorAll(".port-item").forEach(el => {
+      el.addEventListener("click", () => openPortfolioModal(portfolioItems[Number(el.dataset.portIdx)]));
+    });
+  }
+
+  function openPortfolioModal(item) {
+    if (!item) return;
+    const modal = $("#port-modal");
+    const media = $("#modal-media");
+    $("#modal-caption").textContent = item.caption;
+    if (item.type === "video") {
+      media.innerHTML = `<iframe src="${item.previewUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    } else {
+      media.innerHTML = `<img src="${item.thumb}" alt="${item.caption}">`;
+    }
+    modal.classList.add("open");
+  }
+
+  $("#modal-close").addEventListener("click", () => {
+    $("#port-modal").classList.remove("open");
+    $("#modal-media").innerHTML = "";
+  });
+  $("#port-modal").addEventListener("click", (e) => {
+    if (e.target.id === "port-modal") {
+      $("#port-modal").classList.remove("open");
+      $("#modal-media").innerHTML = "";
+    }
+  });
+
+  function renderReviews() {
+    const grid = $("#reviews-grid");
+    grid.innerHTML = reviewItems.map(r => `
+      <article class="rev-card">
+        <div class="rev-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+        <p class="rev-text">“${curLang === "en" ? (r.text_en || r.text_id) : r.text_id}”</p>
+        <div class="rev-meta">
+          <div>
+            <strong>${r.name}</strong>
+            <small>${r.origin}</small>
+          </div>
+          ${r.vehicle ? `<span class="rev-car">${r.vehicle}</span>` : ""}
+        </div>
+      </article>`).join("");
+  }
+
+  // Muat data dinamis dari Google Apps Script (Armada Folder, Portfolio, Reviews)
+  async function loadDynamicContent() {
+    try {
+      const res = await fetch(APPS_SCRIPT_URL);
+      const json = await res.json();
+      if (json.status !== "success") return;
+
+      if (json.fleet) {
+        categories.forEach(cat => {
+          const remoteItems = json.fleet[cat.catId];
+          if (Array.isArray(remoteItems) && remoteItems.length > 0) {
+            cat.items = remoteItems.map((it, i) => ({
+              uid: `${cat.catId}_${it.fileId || i}`,
+              name: it.name,
+              seats: it.seats,
+              price: it.price,
+              driverOnly: !!cat.driverOnly,
+              img: it.img
+            }));
+          }
+        });
+        renderFleetAndSelect();
+        update();
+      }
+
+      if (Array.isArray(json.portfolio)) {
+        portfolioItems = json.portfolio;
+        renderPortfolio();
+      }
+
+      if (Array.isArray(json.reviews) && json.reviews.length > 0) {
+        reviewItems = json.reviews;
+        renderReviews();
+      }
+    } catch (err) {
+      // Tetap gunakan fallback default bila offline
+    }
+  }
+
+  function applyLanguage(lang) {
+    curLang = lang === "en" ? "en" : "id";
+    localStorage.setItem("nt_lang", curLang);
+    document.documentElement.lang = curLang;
+    document.title = t("page_title");
+
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.lang === curLang);
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      el.placeholder = t(el.dataset.i18nPh);
+    });
+
+    renderFleetAndSelect();
+    renderPortfolio();
+    renderReviews();
+    update();
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  // ----- Dates -----
+  const today = new Date();
+  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  pickup.min = iso(today);
+  ret.min = iso(today);
+  const tomorrow = new Date(today.getTime() + 86400000);
+  pickup.value = iso(tomorrow);
+  ret.value = iso(new Date(tomorrow.getTime() + 86400000));
+
+  function daysBetween() {
+    if (!pickup.value || !ret.value) return 0;
+    const a = new Date(pickup.value + "T00:00:00"), b = new Date(ret.value + "T00:00:00");
+    const diff = Math.round((b - a) / 86400000);
+    return diff < 0 ? 0 : diff + 1;
+  }
+
+  // ----- Delivery / service toggles -----
+  const addressWrap = $("#address-wrap");
+  const pointSel = $("#pickup_point"), zoneSel = $("#zone"), zoneWrap = $("#zone-wrap"), hotelWrap = $("#hotel-wrap");
+  const addrLabel = $("#address-label"), hotelInput = $("#hotel_name"), roomInput = $("#room_number");
+  function zoneOf() {
+    const point = pointSel.value;
+    return POINT_ZONE[point] || ((point === "hotel" || point === "rumah") ? zoneSel.value : "");
+  }
+  function isDelivery() { return form.delivery.value === "delivery"; }
+  function isDriver() { return form.service.value === "driver"; }
+
+  // ----- Social Media Normalizer & Validator -----
+  const socPlat = $("#social_platform");
+  const socHandle = $("#social_handle");
+  const socPreview = $("#social-preview");
+
+  function parseSocialAccount() {
+    const plat = socPlat.value;
+    let raw = socHandle.value.trim();
+    if (!raw) return { valid: false, handle: "", url: "" };
+
+    if (/^https?:\/\//i.test(raw)) {
+      const validUrl = /^https?:\/\/(www\.)?(instagram\.com|facebook\.com|fb\.com|x\.com|twitter\.com|threads\.net)\/.+/i.test(raw);
+      return { valid: validUrl, handle: raw, url: raw };
+    }
+
+    const cleanUser = raw.replace(/^@+/, "").replace(/\s+/g, "");
+    if (!/^[a-zA-Z0-9._]{2,40}$/.test(cleanUser)) {
+      return { valid: false, handle: raw, url: "" };
+    }
+
+    const baseMap = {
+      "Instagram": `https://www.instagram.com/${cleanUser}`,
+      "Facebook": `https://www.facebook.com/${cleanUser}`,
+      "X (Twitter)": `https://x.com/${cleanUser}`,
+      "Threads": `https://www.threads.net/@${cleanUser}`
+    };
+    return { valid: true, handle: "@" + cleanUser, url: baseMap[plat] || "" };
+  }
+
+  function updateSocialPreview() {
+    const info = parseSocialAccount();
+    if (info.valid && info.url) {
+      socPreview.textContent = info.url;
+      socPreview.classList.add("show");
+      clearErr("social_handle");
+    } else {
+      socPreview.classList.remove("show");
+    }
+  }
+  socPlat.addEventListener("change", updateSocialPreview);
+  socHandle.addEventListener("input", updateSocialPreview);
+
+  // ----- KTP Image Compression & Base64 Handler -----
+  let ktpPayload = null;
+  const ktpInput = $("#ktp_file");
+  const ktpPreview = $("#ktp-preview");
+  const ktpThumb = $("#ktp-thumb");
+  const ktpFilename = $("#ktp-filename");
+
+  ktpInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1280;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        ktpPayload = {
+          base64: dataUrl.split(",")[1],
+          mime: "image/jpeg",
+          name: file.name
+        };
+        ktpThumb.src = dataUrl;
+        ktpFilename.textContent = file.name;
+        ktpPreview.classList.add("show");
+        clearErr("ktp_file");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("#ktp-clear").addEventListener("click", () => {
+    ktpPayload = null;
+    ktpInput.value = "";
+    ktpPreview.classList.remove("show");
+  });
+
+  // ----- Summary -----
+  const transWrap = $("#trans-wrap");
+  const svcSelf = $("#svc-self"), svcDriver = $("#svc-driver");
+  const destSel = $("#destination"), destNote = $("#dest-note");
+  let wasLocked = false;
+  function update() {
+    const v = flatUnits.find(x => x.uid === vehicleSel.value);
+    const locked = !!(v && v.driverOnly);
+    svcSelf.disabled = locked;
+    if (locked) svcDriver.checked = true;
+    else if (wasLocked) svcSelf.checked = true;
+    wasLocked = locked;
+    transWrap.classList.toggle("show", !!v && !locked);
+    const driverOnlyWrap = $("#driver-pickup-wrap");
+    const handoverGrid = $("#handover-grid");
+    const deliveryRadios = form.querySelectorAll('input[name="delivery"]');
+    deliveryRadios.forEach(r => { r.disabled = locked; });
+    if (handoverGrid) handoverGrid.style.opacity = locked ? "0.45" : "1";
+    if (driverOnlyWrap) driverOnlyWrap.classList.toggle("show", locked);
+
+    const days = daysBetween();
+    const showDelivery = !locked && isDelivery();
+    addressWrap.classList.toggle("show", showDelivery);
+    const point = pointSel.value, isHotel = point === "hotel", isHome = point === "rumah";
+    const zoneKey = showDelivery ? zoneOf() : "";
+    const deliveryFee = zoneKey ? ZONE_FEE[zoneKey] : 0;
+    zoneWrap.classList.toggle("show", showDelivery && (isHotel || isHome));
+    hotelWrap.classList.toggle("show", showDelivery && isHotel);
+    addrLabel.textContent = isHome ? t("lbl_addr_home") : isHotel ? t("lbl_addr_hotel") : point ? t("lbl_addr_transit") : t("lbl_address");
+    const billed = Math.max(days, 1);
+    const base = v ? v.price * billed : 0;
+    const dest = destSel.value;
+    const feePerDay = DRIVER_FEES[dest];
+    const needsQuote = dest === "luar" && (locked || isDriver());
+    const surchargePerDay = v && locked ? ((DRIVER_SURCHARGE[v.catId] && DRIVER_SURCHARGE[v.catId][dest]) || 0) : 0;
+    const driver = v && !needsQuote ? (locked ? ((feePerDay || 0) + surchargePerDay) * billed : (isDriver() && feePerDay ? feePerDay * billed : 0)) : 0;
+    const delivery = deliveryFee;
+    const total = base + driver + delivery;
+    const destCityWrap = $("#dest-city-wrap");
+    const destCityInput = $("#dest_city");
+    if (destCityWrap) destCityWrap.classList.toggle("show", dest === "luar");
+    const destCityVal = destCityInput ? destCityInput.value.trim() : "";
+    $("#s-dest").textContent = dest === "luar" && destCityVal ? `${DEST_LABEL[curLang][dest]} (${destCityVal})` : DEST_LABEL[curLang][dest];
+    destNote.style.display = needsQuote ? "block" : "none";
+    const destWa = $("#dest-wa");
+    if (destWa) {
+      const cityPart = destCityVal ? (curLang === "en" ? ` to ${destCityVal}` : ` ke ${destCityVal}`) : "";
+      const unitPart = v ? (curLang === "en" ? ` (${v.name})` : ` (${v.name})`) : "";
+      destWa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t("wa_quote_msg") + cityPart + unitPart);
+    }
+    document.querySelector("#submit-btn").disabled = needsQuote;
+    $("#s-vehicle").textContent = v ? v.name : "—";
+    $("#s-days").textContent = days ? `${days} ${t("sum_days_unit")}` : "—";
+    $("#s-base").textContent = v ? fmt(base) : "—";
+    $("#s-driver").textContent = locked ? (needsQuote ? t("sum_contact") : fmt(driver)) : (isDriver() ? (needsQuote ? t("sum_contact") : (v ? fmt(driver) : t("sum_yes"))) : t("sum_no"));
+    $("#s-delivery").textContent = locked ? t("sum_driver_pickup") : (!isDelivery() ? t("sum_no") : (zoneKey ? fmt(delivery) + " · " + ZONE_LABEL[zoneKey] : (point ? t("sum_pick_zone") : t("sum_pick_point"))));
+    $("#s-total").textContent = needsQuote ? t("sum_contact") : fmt(total);
+    return { v, days, base, driver, delivery, total, locked, dest, needsQuote };
+  }
+  // ----- Quote Modal (Luar Provinsi) -----
+  const quoteModal = $("#quote-modal");
+  const qmCityInput = $("#qm_city");
+  const qmErr = $("#err-qm_city");
+  function openQuoteModal() {
+    const destCityInput = $("#dest_city");
+    if (destCityInput && destCityInput.value.trim()) {
+      qmCityInput.value = destCityInput.value.trim();
+    }
+    qmErr.classList.remove("show");
+    qmCityInput.classList.remove("invalid");
+    quoteModal.classList.add("open");
+    setTimeout(() => qmCityInput.focus(), 100);
+  }
+  function closeQuoteModal() {
+    quoteModal.classList.remove("open");
+  }
+  $("#qm-cancel").addEventListener("click", closeQuoteModal);
+  quoteModal.addEventListener("click", (e) => {
+    if (e.target.id === "quote-modal") closeQuoteModal();
+  });
+  $("#qm-send").addEventListener("click", () => {
+    const cityVal = qmCityInput.value.trim();
+    if (!cityVal) {
+      qmErr.classList.add("show");
+      qmCityInput.classList.add("invalid");
+      qmCityInput.focus();
+      return;
+    }
+    const destCityInput = $("#dest_city");
+    if (destCityInput) destCityInput.value = cityVal;
+    update();
+    const v = flatUnits.find(x => x.uid === vehicleSel.value);
+    const cityPart = curLang === "en" ? ` to ${cityVal}` : ` ke ${cityVal}`;
+    const unitPart = v ? ` (${v.name})` : "";
+    const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t("wa_quote_msg") + cityPart + unitPart);
+    closeQuoteModal();
+    window.open(waUrl, "_blank", "noopener");
+  });
+  qmCityInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); $("#qm-send").click(); }
+  });
+  // Intercept click on the WhatsApp link inside #dest-note to open the popup
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("#dest-wa");
+    if (target) {
+      e.preventDefault();
+      openQuoteModal();
+    }
+  });
+
+  form.addEventListener("input", update);
+  destSel.addEventListener("change", () => {
+    update();
+    const s = update();
+    if (destSel.value === "luar" && s.needsQuote) {
+      openQuoteModal();
+    }
+  });
+  form.addEventListener("change", update);
+  vehicleSel.addEventListener("change", update);
+  pickup.addEventListener("change", () => { if (ret.value < pickup.value) ret.value = pickup.value; update(); });
+
+  applyLanguage(curLang);
+  loadDynamicContent();
+
+  // ----- Validation -----
+  function setErr(key, on) {
+    const el = document.getElementById("err-" + key);
+    const input = document.getElementById(key);
+    if (el) el.classList.toggle("show", on);
+    if (input) input.classList.toggle("invalid", on);
+  }
+  function clearErr(key) { setErr(key, false); }
+  function validate() {
+    let ok = true, first = null;
+    const mark = (key, bad) => { setErr(key, bad); if (bad) { ok = false; first = first || key; } };
+    mark("vehicle", !vehicleSel.value);
+    mark("pickup_date", !pickup.value);
+    mark("return_date", !ret.value || daysBetween() < 1);
+    mark("name", form.name.value.trim().length < 2);
+    mark("phone", form.phone.value.replace(/\D/g, "").length < 9);
+    const soc = parseSocialAccount();
+    mark("social_handle", !soc.valid);
+    mark("ktp_file", !ktpPayload);
+    const vSel = flatUnits.find(x => x.uid === vehicleSel.value);
+    const isLockedUnit = !!(vSel && vSel.driverOnly);
+    if (isLockedUnit) {
+      const dpEl = document.getElementById("driver_pickup_address");
+      mark("driver_pickup_address", !dpEl || dpEl.value.trim().length < 5);
+    } else if (isDelivery()) {
+      mark("pickup_point", !pointSel.value);
+      const pt = pointSel.value;
+      if (pt === "hotel" || pt === "rumah") mark("zone", !zoneSel.value);
+      if (pt === "hotel") { mark("hotel_name", hotelInput.value.trim().length < 2); mark("room_number", !roomInput.value.trim()); }
+      if (pt === "rumah") mark("address", form.address.value.trim().length < 5);
+    }
+    if (first && first !== "ktp_file") document.getElementById(first).focus();
+    return ok;
+  }
+
+  // ----- Submit -----
+  const submitBtn = $("#submit-btn"), msg = $("#submit-msg");
+
+  function bookingCode() {
+    return "NT" + Date.now().toString(36).slice(-5).toUpperCase() + Math.floor(Math.random() * 9 + 1);
+  }
+
+  function buildWhatsAppUrl(r) {
+    if (curLang === "en") {
+      const serviceText = r.with_driver === "Dengan Supir" ? "With Driver" : `Self-Drive (${r.transmission})`;
+      const deliveryText = r.delivery === "Antar-jemput"
+        ? `Delivery/Pick-up (${r.pickup_point}${r.zone ? " - " + r.zone : ""}${r.hotel_name ? ", Hotel: " + r.hotel_name + " Room " + r.room_number : ""}${r.address ? ", Address: " + r.address : ""})`
+        : "Office Pick-up";
+      const message = [
+        `Hello *ngalamtrans*, new booking request from the website:`,
+        ``,
+        `*Booking Code:* ${r.booking_code}`,
+        `*Name:* ${r.name}`,
+        `*WhatsApp:* ${r.phone}`,
+        `*Social Media:* ${r.social_platform} (${r.social_handle})`,
+        `*ID Card:* Uploaded`,
+        `*Vehicle:* ${r.vehicle}`,
+        `*Service:* ${serviceText}`,
+        `*Destination:* ${r.destination}`,
+        `*Dates:* ${r.pickup_date} to ${r.return_date} (${r.days} days)`,
+        `*Pick-up Time:* ${r.pickup_time}`,
+        `*Handover:* ${deliveryText}`,
+        r.notes ? `*Notes:* ${r.notes}` : null,
+        `*Estimated Total:* ${fmt(r.total)}`
+      ].filter(Boolean).join("\n");
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    const serviceText = r.with_driver === "Dengan Supir" ? "Dengan Supir" : `Lepas Kunci (${r.transmission})`;
+    const deliveryText = r.delivery === "Antar-jemput"
+      ? `Antar-jemput (${r.pickup_point}${r.zone ? " - " + r.zone : ""}${r.hotel_name ? ", Hotel: " + r.hotel_name + " Kamar " + r.room_number : ""}${r.address ? ", Alamat: " + r.address : ""})`
+      : "Ambil di kantor";
+    const message = [
+      `Halo *ngalamtrans*, ada booking baru dari website:`,
+      ``,
+      `*Kode Booking:* ${r.booking_code}`,
+      `*Nama:* ${r.name}`,
+      `*No. WA:* ${r.phone}`,
+      `*Sosmed:* ${r.social_platform} (${r.social_handle})`,
+      `*Foto KTP:* Sudah terunggah`,
+      `*Kendaraan:* ${r.vehicle}`,
+      `*Layanan:* ${serviceText}`,
+      `*Tujuan:* ${r.destination}`,
+      `*Tanggal:* ${r.pickup_date} s/d ${r.return_date} (${r.days} hari)`,
+      `*Jam Ambil:* ${r.pickup_time}`,
+      `*Serah Terima:* ${deliveryText}`,
+      r.notes ? `*Catatan:* ${r.notes}` : null,
+      `*Estimasi Total:* ${fmt(r.total)}`
+    ].filter(Boolean).join("\n");
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.classList.remove("show");
+    const s = update();
+    if (s.needsQuote) return;
+    if (!validate()) return;
+
+    const soc = parseSocialAccount();
+    const record = {
+      booking_code: bookingCode(),
+      name: form.name.value.trim(),
+      phone: form.phone.value.trim(),
+      vehicle: s.v.name,
+      pickup_date: pickup.value,
+      return_date: ret.value,
+      pickup_time: form.pickup_time.value,
+      days: s.days,
+      with_driver: s.locked || isDriver() ? "Dengan Supir" : "Lepas Kunci",
+      transmission: s.locked ? "With driver only" : (form.transmission.value === "manual" ? "Manual" : "Matic"),
+      delivery: s.locked ? "Penjemputan (Driver Only)" : (isDelivery() ? "Antar-jemput" : "Ambil di kantor"),
+      address: s.locked ? (document.getElementById("driver_pickup_address").value.trim()) : (isDelivery() ? form.address.value.trim() : ""),
+      pickup_point: isDelivery() ? pointSel.options[pointSel.selectedIndex].text : "",
+      zone: isDelivery() && zoneOf() ? ZONE_LABEL[zoneOf()] : "",
+      hotel_name: isDelivery() && pointSel.value === "hotel" ? hotelInput.value.trim() : "",
+      room_number: isDelivery() && pointSel.value === "hotel" ? roomInput.value.trim() : "",
+      notes: form.notes.value.trim(),
+      destination: s.dest === "luar" && document.getElementById("dest_city").value.trim() ? `${DEST_LABEL[curLang][s.dest]} (${document.getElementById("dest_city").value.trim()})` : DEST_LABEL[curLang][s.dest],
+      total: s.total,
+      social_platform: socPlat.value,
+      social_handle: soc.handle,
+      social_url: soc.url,
+      ktp_base64: ktpPayload ? ktpPayload.base64 : "",
+      ktp_mime: ktpPayload ? ktpPayload.mime : "",
+      created_at: new Date().toISOString()
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = t("btn_submitting");
+
+    try {
+      const formBody = new URLSearchParams();
+      formBody.append("payload", JSON.stringify(record));
+
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formBody
+      });
+
+      const waUrl = buildWhatsAppUrl(record);
+      showDone(record, waUrl);
+      window.open(waUrl, "_blank", "noopener");
+    } catch (err) {
+      msg.textContent = t("err_submit");
+      msg.classList.add("show");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = t("btn_submit");
+    }
+  });
+
+  function showDone(r, waUrl) {
+    $("#summary-box").style.display = "none";
+    $("#done-code").textContent = r.booking_code;
+    $("#done-name").textContent = r.name.split(" ")[0];
+    $("#done-wa").href = waUrl;
+    $("#done-box").classList.add("show");
+  }
+
+  $("#new-booking").addEventListener("click", () => {
+    form.reset();
+    ktpPayload = null;
+    ktpInput.value = "";
+    ktpPreview.classList.remove("show");
+    socPreview.classList.remove("show");
+    pickup.value = iso(tomorrow);
+    ret.value = iso(new Date(tomorrow.getTime() + 86400000));
+    vehicleSel.value = "";
+    document.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
+    document.querySelectorAll(".err.show").forEach(el => el.classList.remove("show"));
+    $("#done-box").classList.remove("show");
+    $("#summary-box").style.display = "";
+    update();
+  });
+})();
+  </script>
+  <script id="nt-review-add-script">
+(function () {
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxR449dRnWXAU-2nzHpLgroBIsg4iwW_lbMslH9wzV51zBOeU9jScTXlO8PzYzQBLgh/exec";
+  const ulasanSection = document.querySelector("#ulasan");
+  const reviewsGrid = document.querySelector("#reviews-grid");
+  if (!ulasanSection || !reviewsGrid) return;
+
+  const box = document.createElement("div");
+  box.className = "nt-rev-box";
+  box.id = "nt-review-submit-box";
+  box.innerHTML = `
+    <div class="eyebrow" style="color:var(--accent)">Tulis ulasan perjalanan</div>
+    <h3>Bagikan pengalaman Anda</h3>
+    <form id="nt-review-form" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="nt_rev_name">Nama Anda</label>
+          <input type="text" id="nt_rev_name" required>
+        </div>
+        <div class="field">
+          <label for="nt_rev_origin">Kota Asal / Instansi</label>
+          <input type="text" id="nt_rev_origin" placeholder="Misal: Surabaya / Jakarta" required>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="nt_rev_vehicle">Unit Kendaraan</label>
+          <input type="text" id="nt_rev_vehicle" readonly>
+        </div>
+        <div class="field">
+          <label for="nt_rev_rating">Penilaian (Bintang)</label>
+          <select id="nt_rev_rating">
+            <option value="5" selected>★★★★★ (5 - Sangat Puas)</option>
+            <option value="4">★★★★☆ (4 - Puas)</option>
+            <option value="3">★★★☆☆ (3 - Cukup)</option>
+            <option value="2">★★☆☆☆ (2 - Kurang)</option>
+            <option value="1">★☆☆☆☆ (1 - Sangat Kurang)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="nt_rev_comment">Komentar / Ulasan Anda</label>
+        <textarea id="nt_rev_comment" placeholder="Ceritakan pengalaman sewa mobil atau pelayanan supir kami..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent" id="nt-rev-submit-btn">Kirim ulasan</button>
+      <div class="nt-rev-msg" id="nt-rev-msg"></div>
+    </form>
+  `;
+  reviewsGrid.parentNode.insertBefore(box, reviewsGrid);
+
+  const params = new URLSearchParams(window.location.search);
+  const reviewCode = params.get("review");
+  if (!reviewCode) return;
+
+  box.classList.add("show");
+  document.querySelector("#nt_rev_name").value = params.get("name") || "";
+  document.querySelector("#nt_rev_vehicle").value = params.get("vehicle") || "";
+
+  setTimeout(() => {
+    ulasanSection.scrollIntoView({ behavior: "smooth" });
+  }, 450);
+
+  document.querySelector("#nt-review-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nameVal = document.querySelector("#nt_rev_name").value.trim();
+    const originVal = document.querySelector("#nt_rev_origin").value.trim();
+    const vehicleVal = document.querySelector("#nt_rev_vehicle").value.trim();
+    const ratingVal = Number(document.querySelector("#nt_rev_rating").value) || 5;
+    const commentVal = document.querySelector("#nt_rev_comment").value.trim();
+    const msgEl = document.querySelector("#nt-rev-msg");
+    const btnEl = document.querySelector("#nt-rev-submit-btn");
+    msgEl.className = "nt-rev-msg";
+
+    if (!nameVal || !commentVal) {
+      msgEl.textContent = "Mohon isi nama dan komentar ulasan Anda.";
+      msgEl.className = "nt-rev-msg bad show";
+      return;
+    }
+
+    btnEl.disabled = true;
+    btnEl.textContent = "Mengirim ulasan...";
+
+    try {
+      const body = new URLSearchParams();
+      body.append("payload", JSON.stringify({
+        action: "submit_review",
+        booking_code: reviewCode,
+        name: nameVal,
+        origin: originVal,
+        vehicle: vehicleVal,
+        rating: ratingVal,
+        comment: commentVal
+      }));
+
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+      });
+
+      const card = document.createElement("article");
+      card.className = "rev-card";
+      card.innerHTML = `
+        <div class="rev-stars">${"★".repeat(ratingVal)}${"☆".repeat(5 - ratingVal)}</div>
+        <p class="rev-text">“${commentVal}”</p>
+        <div class="rev-meta">
+          <div>
+            <strong>${nameVal}</strong>
+            <small>${originVal}</small>
+          </div>
+          ${vehicleVal ? `<span class="rev-car">${vehicleVal}</span>` : ""}
+        </div>
+      `;
+      reviewsGrid.prepend(card);
+
+      msgEl.textContent = "Terima kasih! Ulasan Anda berhasil dikirim dan ditampilkan.";
+      msgEl.className = "nt-rev-msg ok show";
+      document.querySelector("#nt-review-form").reset();
+    } catch (err) {
+      msgEl.textContent = "Gagal mengirim ulasan. Silakan coba lagi.";
+      msgEl.className = "nt-rev-msg bad show";
+    } finally {
+      btnEl.disabled = false;
+      btnEl.textContent = "Kirim ulasan";
+    }
+  });
+})();
+  </script>
+</body>
+</html>
     --display:'Anton', 'Arial Narrow', Impact, sans-serif; --body:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
