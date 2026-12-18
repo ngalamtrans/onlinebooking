@@ -1661,7 +1661,7 @@
     if (ret.value) params.set("return_date", ret.value);
     if (destSel.value) params.set("destination", destSel.value);
     const q = params.toString();
-    window.location.href = "./custom_booking.html" + (q ? "?" + q : "");
+    window.location.href = "./custom-booking.html" + (q ? "?" + q : "");
   });
   $("#df-no").addEventListener("click", () => {
     closeDriverFuelModal();
