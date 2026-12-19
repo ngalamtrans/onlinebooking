@@ -397,7 +397,8 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxR449dRnWXAU-2nzHpLgroBIsg4iwW_lbMslH9wzV51zBOeU9jScTXlO8PzYzQBLgh/exec";
+    const FLEET_API_URL = "https://script.google.com/macros/s/AKfycbxR449dRnWXAU-2nzHpLgroBIsg4iwW_lbMslH9wzV51zBOeU9jScTXlO8PzYzQBLgh/exec";
+    const CUSTOM_BOOKING_API_URL = "https://script.google.com/macros/s/AKfycbwQ78v9IqhwdhEY6AkL_GIzZJRAGcfR5xL0lWToqN_R1xDMVMlEccYObzl5JJ_aZljspw/exec";
     const ADMIN_WA = "628111013222";
     const GOOGLE_MAPS_API_KEY = ""; // Isi API Key jika tersedia; kosong = otomatis fallback ke KM manual
 
@@ -580,7 +581,7 @@
     async function loadFleetFromApi() {
       const statusEl = document.getElementById("fleetStatus");
       try {
-        const res = await fetch(API_URL);
+        const res = await fetch(FLEET_API_URL);
         const json = await res.json();
         if (json.status === "success" && json.fleet) {
           const merged = [];
@@ -1080,11 +1081,18 @@
 
       const units = [];
       let grandTotal = 0;
-      document.querySelectorAll(".unit-card").forEach(card => {
+      const cards = Array.from(document.querySelectorAll(".unit-card"));
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
         const u = getUnitData(card);
+        if (u.pickupDate && u.returnDate && u.returnDate < u.pickupDate) {
+          statusMsg.className = "status-msg error";
+          statusMsg.textContent = `Unit #${i + 1}: Tanggal kembali tidak boleh lebih awal dari tanggal ambil.`;
+          return;
+        }
         units.push(u);
         grandTotal += u.subtotal;
-      });
+      }
 
       const pinSummary = units.map((u, i) => {
         const parts = [`Unit #${i + 1} (${u.vehicle})`];
@@ -1112,7 +1120,7 @@
         const formData = new URLSearchParams();
         formData.append("payload", JSON.stringify(payload));
 
-        const res = await fetch(API_URL, {
+        const res = await fetch(CUSTOM_BOOKING_API_URL, {
           method: "POST",
           body: formData
         });
@@ -1126,13 +1134,16 @@
           document.getElementById("resSummary").innerHTML =
             `<strong>${name}</strong> · ${units.length} Unit · Total Estimasi: <strong>${formatRp(grandTotal)}</strong>`;
 
+          const unitLines = units.map((u, idx) => {
+            const modeLabel = !u.withDriver ? "Lepas Kunci" : (u.serviceMode === "allin" ? "All-In" : "Supir");
+            return `- #${idx + 1} ${u.vehicle} (${modeLabel}, ${u.days}hr, ${u.destZone === "jatim" ? "Jatim" : "Kota"})`;
+          });
           const waText = [
             `Halo *ngalamtrans*, saya baru saja mengirim Custom Booking Multi-Unit:`,
-            `Kode Booking: *${result.booking_code || bookingCode}*`,
-            `Nama: ${name}`,
-            `Jumlah Unit: ${units.length}`,
+            `Kode: *${result.booking_code || bookingCode}* | ${name}`,
+            ...unitLines,
             `Estimasi Total: *${formatRp(grandTotal)}*`,
-            `Mohon dibantu verifikasi ketersediaan unit. Terima kasih!`
+            `Mohon dibantu verifikasi ketersediaan unit.`
           ].join("\n");
           document.getElementById("waConfirmBtn").href =
             `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waText)}`;
