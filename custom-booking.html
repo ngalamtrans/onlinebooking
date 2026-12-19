@@ -126,6 +126,16 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
+    .driver-toggle-box {
+      display: flex;
+      align-items: center;
+      height: 41px;
+      padding: 0 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
     .pin-box {
       margin-top: 14px;
       padding: 14px;
@@ -168,8 +178,10 @@
       gap: 8px;
       cursor: pointer;
       user-select: none;
+      margin-bottom: 0;
     }
     .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .checkbox-row input[type="checkbox"]:disabled { cursor: not-allowed; opacity: 0.8; }
     .checkbox-row span { font-size: 13px; color: var(--text); font-weight: 500; }
 
     .unit-footer {
@@ -392,6 +404,19 @@
     const DRIVER_FEES = { kota: 200000, jatim: 250000 };
     const DRIVER_OVERNIGHT_FEE = 150000;
     const FUEL_TOLERANCE_KM = 10;
+    const TIME_MIN = "05:00";
+    const TIME_MAX = "12:00";
+    const TIME_DEFAULT = "07:00";
+
+    // Kata kunci tujuan luar kota Malang (Jatim) untuk deteksi otomatis zona supir
+    const JATIM_KEYWORDS = [
+      "surabaya", "sidoarjo", "gresik", "juanda", "mojokerto", "pasuruan",
+      "probolinggo", "bromo", "kediri", "blitar", "tulungagung", "trenggalek",
+      "nganjuk", "jombang", "lamongan", "tuban", "bojonegoro", "madiun",
+      "magetan", "ngawi", "ponorogo", "pacitan", "jember", "lumajang",
+      "bondowoso", "situbondo", "banyuwangi", "bangkalan", "sampang",
+      "pamekasan", "sumenep", "madura", "ijen", "tumpak sewu", "papuma"
+    ];
 
     // Profil BBM internal (tersembunyi di UI, tetap dipakai untuk fuelCost & subtotal)
     const FUEL_PROFILES = {
@@ -414,7 +439,7 @@
     const presetVehicle = (urlParams.get("vehicle") || "").trim().toLowerCase();
     const presetPickupDate = urlParams.get("pickup_date") || "";
     const presetReturnDate = urlParams.get("return_date") || "";
-    const presetDest = urlParams.get("destination") || "kota";
+    const presetDest = urlParams.get("destination") || "";
 
     let mapsReady = false;
     let mapsFallbackActive = !GOOGLE_MAPS_API_KEY;
@@ -424,7 +449,7 @@
     let mapMarker = null;
     let geocoderInstance = null;
     let distanceService = null;
-    let activeMapTarget = null; // { card, kind: "pickup" | "dropoff", lat, lng, address }
+    let activeMapTarget = null;
     let unitCounter = 0;
 
     function isDriverOnlyName(name) {
@@ -453,6 +478,27 @@
       if (isMinibusUnit(name, catId)) return FUEL_PROFILES.solar_minibus;
       if (n.includes("reborn")) return FUEL_PROFILES.solar_innova;
       return FUEL_PROFILES.pertalite_std;
+    }
+
+    function clampTimeRange(val) {
+      if (!val || typeof val !== "string" || !/^\d{2}:\d{2}$/.test(val)) return TIME_DEFAULT;
+      if (val < TIME_MIN) return TIME_MIN;
+      if (val > TIME_MAX) return TIME_MAX;
+      return val;
+    }
+
+    // Deteksi otomatis zona tujuan (kota vs jatim) dari teks tujuan/koordinat pinpoint
+    function detectDestZone(destinationText, dropLat, dropLng) {
+      const t = String(destinationText || "").toLowerCase();
+      if (JATIM_KEYWORDS.some(k => t.includes(k))) return "jatim";
+      // Jika koordinat pinpoint ada dan berada jauh dari pusat Malang (-7.9666, 112.6326)
+      if (Number.isFinite(dropLat) && Number.isFinite(dropLng) && dropLat !== 0 && dropLng !== 0) {
+        const dLat = Math.abs(dropLat - (-7.9666));
+        const dLng = Math.abs(dropLng - 112.6326);
+        if (dLat > 0.35 || dLng > 0.35) return "jatim";
+      }
+      if (t.trim() === "jatim") return "jatim";
+      return "kota";
     }
 
     function formatRp(num) {
@@ -650,6 +696,7 @@
       metaEl.innerHTML = `Pinpoint: <a href="${link}" target="_blank" rel="noopener">${lat.toFixed(5)}, ${lng.toFixed(5)}</a>`;
       closeMapModal();
       computeDistanceForCard(card);
+      recalculateAll();
     });
 
     function computeDistanceForCard(card) {
@@ -659,9 +706,7 @@
       const dLng = Number(card.dataset.dropoffLng);
       const hasCoords = [pLat, pLng, dLat, dLng].every(n => Number.isFinite(n) && n !== 0);
 
-      if (!mapsReady || !distanceService || !hasCoords) {
-        return;
-      }
+      if (!mapsReady || !distanceService || !hasCoords) return;
 
       distanceService.getDistanceMatrix({
         origins: [{ lat: pLat, lng: pLng }],
@@ -711,7 +756,7 @@
 
       const initPickup = (id === 1 && presetPickupDate) ? presetPickupDate : todayISO(1);
       const initReturn = (id === 1 && presetReturnDate) ? presetReturnDate : initPickup;
-      const initDest = (id === 1 && (presetDest === "jatim" || presetDest === "kota")) ? presetDest : "kota";
+      const initDestText = (id === 1 && presetDest && presetDest !== "kota" && presetDest !== "jatim") ? presetDest : "";
 
       card.innerHTML = `
         <div class="card-header">
@@ -733,11 +778,13 @@
             </select>
           </div>
           <div>
-            <label>Zona Tujuan Supir</label>
-            <select class="u-dest-zone">
-              <option value="kota"${initDest === "kota" ? " selected" : ""}>Dalam Kota Malang (Rp 200.000/hr)</option>
-              <option value="jatim"${initDest === "jatim" ? " selected" : ""}>Luar Kota Jatim (Rp 250.000/hr)</option>
-            </select>
+            <label>Supir</label>
+            <div class="driver-toggle-box">
+              <label class="checkbox-row">
+                <input type="checkbox" class="u-with-driver" checked />
+                <span>Dengan Supir</span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -751,8 +798,8 @@
             <input type="date" class="u-return-date" value="${initReturn}" required />
           </div>
           <div>
-            <label>Jam Jemput *</label>
-            <input type="time" class="u-pickup-time" value="08:00" required />
+            <label class="u-time-label">Waktu Penjemputan (05.00–12.00) *</label>
+            <input type="time" class="u-pickup-time" min="${TIME_MIN}" max="${TIME_MAX}" value="${TIME_DEFAULT}" required />
           </div>
         </div>
 
@@ -770,7 +817,7 @@
             <div>
               <label>Titik Antar / Tujuan *</label>
               <div class="pin-row">
-                <input type="text" class="u-destination" placeholder="Alamat tujuan / wisata / kota" required />
+                <input type="text" class="u-destination" value="${initDestText}" placeholder="Alamat tujuan / wisata / kota" required />
                 <button type="button" class="btn btn-sm btn-secondary u-drop-map">Peta</button>
               </div>
               <div class="pin-meta u-dropoff-pin-meta">Belum dipinpoint</div>
@@ -820,6 +867,33 @@
         card.querySelector(".u-manual-km-wrap").classList.toggle("show", next === "1");
       });
 
+      // Sinkronisasi checkbox Dengan Supir <-> Mode Layanan
+      const driverChk = card.querySelector(".u-with-driver");
+      const modeSel = card.querySelector(".u-mode");
+      driverChk.addEventListener("change", () => {
+        if (!driverChk.checked) {
+          modeSel.value = "self";
+        } else if (modeSel.value === "self") {
+          modeSel.value = "driver";
+        }
+        recalculateAll();
+      });
+
+      modeSel.addEventListener("change", () => {
+        if (modeSel.value === "self") {
+          driverChk.checked = false;
+        } else {
+          driverChk.checked = true;
+        }
+        recalculateAll();
+      });
+
+      // Batasi input jam ke rentang 05:00 - 12:00 saat blur/change
+      const timeEl = card.querySelector(".u-pickup-time");
+      timeEl.addEventListener("change", () => {
+        timeEl.value = clampTimeRange(timeEl.value);
+      });
+
       card.querySelectorAll("input, select").forEach(el => {
         el.addEventListener("input", recalculateAll);
         el.addEventListener("change", recalculateAll);
@@ -847,14 +921,34 @@
 
       const modeSel = card.querySelector(".u-mode");
       const selfOpt = modeSel.querySelector('option[value="self"]');
-      if (selfOpt) selfOpt.style.display = driverOnly ? "none" : "";
-      if (driverOnly && modeSel.value === "self") modeSel.value = "allin";
+      const driverChk = card.querySelector(".u-with-driver");
 
+      if (selfOpt) selfOpt.style.display = driverOnly ? "none" : "";
+      if (driverOnly) {
+        driverChk.checked = true;
+        driverChk.disabled = true;
+        if (modeSel.value === "self") modeSel.value = "allin";
+      } else {
+        driverChk.disabled = false;
+      }
+
+      const withDriver = driverOnly || driverChk.checked;
+      if (!withDriver && modeSel.value !== "self") {
+        modeSel.value = "self";
+      }
       const serviceMode = modeSel.value;
-      const destZone = card.querySelector(".u-dest-zone").value || "kota";
+
+      // Label waktu dinamis berdasarkan status supir
+      const timeLabel = card.querySelector(".u-time-label");
+      if (timeLabel) {
+        timeLabel.textContent = withDriver
+          ? "Waktu Penjemputan (05.00–12.00) *"
+          : "Jam Ambil (05.00–12.00) *";
+      }
+
       const pickupDate = card.querySelector(".u-pickup-date").value;
       const returnDate = card.querySelector(".u-return-date").value || pickupDate;
-      const pickupTime = card.querySelector(".u-pickup-time").value || "08:00";
+      const pickupTime = clampTimeRange(card.querySelector(".u-pickup-time").value || TIME_DEFAULT);
       const pickupLocation = card.querySelector(".u-pickup-loc").value.trim();
       const destination = card.querySelector(".u-destination").value.trim();
 
@@ -865,9 +959,10 @@
       const pickupMapsUrl = (pLat && pLng) ? buildMapsLink(pLat, pLng) : "";
       const dropoffMapsUrl = (dLat && dLng) ? buildMapsLink(dLat, dLng) : "";
 
+      const destZone = detectDestZone(destination, dLat, dLng);
       const days = calcDays(pickupDate, returnDate);
       const feePerDay = DRIVER_FEES[destZone] || DRIVER_FEES.kota;
-      const driverSurcharge = driverOnly ? getDriverSurcharge({ name: vehicle, catId, driverOnly }) : 0;
+      const driverSurcharge = (withDriver && driverOnly) ? getDriverSurcharge({ name: vehicle, catId, driverOnly }) : 0;
 
       let subtotal = dailyPrice * days;
       let driverCost = 0;
@@ -881,14 +976,14 @@
       let fuelCost = 0;
       let distanceSource = "none";
 
-      if (serviceMode === "driver" || serviceMode === "allin") {
+      if (withDriver && (serviceMode === "driver" || serviceMode === "allin")) {
         driverCost = (feePerDay + driverSurcharge) * days;
         overnightNights = (days > 1 && destZone === "jatim") ? (days - 1) : 0;
         driverOvernight = overnightNights * DRIVER_OVERNIGHT_FEE;
         subtotal += driverCost + driverOvernight;
       }
 
-      if (serviceMode === "allin") {
+      if (withDriver && serviceMode === "allin") {
         const apiOk = card.dataset.apiKmOk === "1" && Number(card.dataset.apiBaseKm) > 0;
         if (apiOk) {
           baseKm = Number(card.dataset.apiBaseKm);
@@ -911,6 +1006,7 @@
         vehicle,
         catId,
         driverOnly,
+        withDriver,
         serviceMode,
         destZone,
         pickupDate,
@@ -945,20 +1041,21 @@
       cards.forEach(card => {
         const u = getUnitData(card);
         const allinBox = card.querySelector(".u-allin-box");
-        allinBox.style.display = u.serviceMode === "allin" ? "block" : "none";
+        allinBox.style.display = (u.withDriver && u.serviceMode === "allin") ? "block" : "none";
 
         const apiOk = card.dataset.apiKmOk === "1";
-        const showBanner = u.serviceMode === "allin" && mapsFallbackActive && !apiOk;
+        const showBanner = u.withDriver && u.serviceMode === "allin" && mapsFallbackActive && !apiOk;
         card.querySelector(".u-fallback-banner").classList.toggle("show", showBanner);
         if (showBanner || card.dataset.manualOpen === "1") {
           card.querySelector(".u-manual-km-wrap").classList.add("show");
         }
 
-        const modeText = u.serviceMode === "allin"
-          ? "All-In"
-          : (u.serviceMode === "driver" ? "Dengan Supir" : "Lepas Kunci");
+        const modeText = !u.withDriver
+          ? "Lepas Kunci"
+          : (u.serviceMode === "allin" ? "All-In" : "Dengan Supir");
+        const zoneText = u.withDriver ? ` · Zona: ${u.destZone === "jatim" ? "Jatim" : "Kota"}` : "";
         const overnightText = u.driverOvernight > 0 ? ` · Inap: ${formatRp(u.driverOvernight)}` : "";
-        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}${overnightText}`;
+        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}${zoneText}${overnightText}`;
         card.querySelector(".u-subtotal").textContent = formatRp(u.subtotal);
         grandTotal += u.subtotal;
       });
