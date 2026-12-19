@@ -19,10 +19,11 @@
       --accent-dark: #14161a;
       --danger: #ef5350;
       --success: #4caf50;
+      --warn: #ffb74d;
       --radius: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
@@ -32,10 +33,7 @@
       padding: 24px 16px 64px;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -48,24 +46,21 @@
       border-bottom: 2px solid var(--border);
     }
 
-    .brand {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-    .brand span {
-      background: var(--accent);
-      color: var(--accent-dark);
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-left: 2px;
-    }
+    .brand { font-size: 24px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; }
+    .brand span { background: var(--accent); color: var(--accent-dark); padding: 2px 8px; border-radius: 4px; margin-left: 2px; }
+    .subtitle { font-size: 13px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .subtitle {
-      font-size: 13px;
-      color: var(--muted);
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
     }
+    .status-pill.warn { color: var(--warn); border-color: rgba(255, 183, 77, 0.45); }
 
     .back-link {
       color: var(--accent);
@@ -78,9 +73,7 @@
       border-radius: 8px;
       transition: 0.2s;
     }
-    .back-link:hover {
-      border-color: var(--accent);
-    }
+    .back-link:hover { border-color: var(--accent); }
 
     .card {
       background: var(--surface);
@@ -96,16 +89,10 @@
       align-items: center;
       margin-bottom: 16px;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .card-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .badge {
       background: var(--accent);
       color: var(--accent-dark);
@@ -116,30 +103,15 @@
       text-transform: uppercase;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .full { grid-column: 1 / -1; }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .grid, .grid-3 { grid-template-columns: 1fr; }
     }
 
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     input, select, textarea {
       width: 100%;
       background: var(--surface-2);
@@ -152,9 +124,19 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .pin-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
+    .pin-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .pin-row { display: flex; gap: 8px; align-items: center; }
+    .pin-meta { font-size: 12px; color: var(--muted); margin-top: 6px; word-break: break-all; }
+    .pin-meta a { color: var(--accent); text-decoration: none; }
 
     .allin-box {
       margin-top: 14px;
@@ -163,35 +145,32 @@
       background: rgba(255, 194, 26, 0.06);
       border: 1px dashed rgba(255, 194, 26, 0.45);
     }
+    .allin-header { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
 
-    .allin-header {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
+    .fallback-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      background: rgba(255, 183, 77, 0.14);
+      border: 1px solid rgba(255, 183, 77, 0.45);
+      color: #ffd599;
       margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
+    .fallback-banner.show { display: block; }
+
+    .manual-km-wrap { display: none; margin-top: 10px; }
+    .manual-km-wrap.show { display: block; }
 
     .checkbox-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 24px;
       cursor: pointer;
       user-select: none;
     }
-    .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .checkbox-row span {
-      font-size: 13px;
-      color: var(--text);
-      font-weight: 500;
-    }
+    .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .checkbox-row span { font-size: 13px; color: var(--text); font-weight: 500; }
 
     .unit-footer {
       margin-top: 14px;
@@ -204,48 +183,32 @@
       gap: 8px;
       font-size: 13px;
     }
-
-    .unit-subtotal {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent);
-    }
+    .unit-subtotal { font-size: 17px; font-weight: 800; color: var(--accent); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       font-family: inherit;
       cursor: pointer;
       border: none;
       transition: 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-dark);
-    }
+    .btn-sm { padding: 8px 12px; font-size: 12.5px; }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); }
     .btn-primary:hover { filter: brightness(1.06); }
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1px dashed var(--accent);
-      width: 100%;
-    }
-    .btn-outline:hover {
-      background: rgba(255, 194, 26, 0.08);
-    }
-
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px dashed var(--accent); width: 100%; }
+    .btn-outline:hover { background: rgba(255, 194, 26, 0.08); }
     .btn-danger {
       background: rgba(239, 83, 80, 0.14);
       color: var(--danger);
@@ -253,9 +216,7 @@
       padding: 6px 10px;
       font-size: 12px;
     }
-    .btn-danger:hover {
-      background: rgba(239, 83, 80, 0.24);
-    }
+    .btn-danger:hover { background: rgba(239, 83, 80, 0.24); }
 
     .summary-row {
       display: flex;
@@ -266,37 +227,12 @@
       border-bottom: 1px solid var(--border);
     }
     .summary-row:last-child { border-bottom: none; }
-    .summary-total {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent);
-    }
+    .summary-total { font-size: 20px; font-weight: 800; color: var(--accent); }
 
-    .status-msg {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      display: none;
-    }
-    .status-msg.error {
-      display: block;
-      background: rgba(239, 83, 80, 0.14);
-      border: 1px solid rgba(239, 83, 80, 0.4);
-      color: #ffb3b1;
-    }
-    .status-msg.success {
-      display: block;
-      background: rgba(76, 175, 80, 0.14);
-      border: 1px solid rgba(76, 175, 80, 0.4);
-      color: #c8f7c5;
-    }
+    .status-msg { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 13px; display: none; }
+    .status-msg.error { display: block; background: rgba(239, 83, 80, 0.14); border: 1px solid rgba(239, 83, 80, 0.4); color: #ffb3b1; }
 
-    .success-panel {
-      display: none;
-      text-align: center;
-      padding: 28px 20px;
-    }
+    .success-panel { display: none; text-align: center; padding: 28px 20px; }
     .success-code {
       display: inline-block;
       margin: 12px 0 18px;
@@ -308,6 +244,44 @@
       background: var(--accent);
       border-radius: 8px;
     }
+
+    /* MODAL MAP PICKER */
+    .map-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 14, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .map-modal.open { display: flex; }
+    .map-box {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .map-canvas { width: 100%; height: 380px; background: var(--surface-2); }
+    .map-foot {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -317,11 +291,15 @@
         <div class="brand">ngalam<span>trans</span></div>
         <div class="subtitle">Formulir Custom Booking Multi-Unit & Paket All-In (BBM)</div>
       </div>
-      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+      <div class="header-right">
+        <span class="status-pill" id="fleetStatus">Memuat armada...</span>
+        <span class="status-pill warn" id="mapsStatus">Maps: Mode Manual</span>
+        <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+      </div>
     </header>
 
     <form id="customBookingForm">
-      <!-- DATA PEMESAN -->
+      <!-- SECTION 1: DATA PEMESAN -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">1. Data Pemesan</div>
@@ -342,18 +320,18 @@
         </div>
       </div>
 
-      <!-- DAFTAR UNIT -->
+      <!-- SECTION 2: DAFTAR UNIT -->
       <div id="unitsContainer"></div>
 
       <div style="margin-bottom: 18px;">
         <button type="button" class="btn btn-outline" id="addUnitBtn">+ Tambah Unit Kendaraan Lain</button>
       </div>
 
-      <!-- RINGKASAN BIAYA -->
+      <!-- SECTION 3: RINGKASAN & SUBMIT -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">3. Ringkasan Estimasi Biaya</div>
-          <span class="badge" id="fleetStatus">Memuat armada...</span>
+          <span class="badge">All-In Ready</span>
         </div>
         <div class="summary-row">
           <span>Jumlah Unit</span>
@@ -388,21 +366,94 @@
     </div>
   </div>
 
+  <!-- MODAL MAP PICKER -->
+  <div class="map-modal" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="map-box">
+      <div class="map-head">
+        <div>
+          <strong id="mapModalTitle">Pilih Titik di Peta</strong>
+          <div style="font-size: 12px; color: var(--muted);">Geser marker untuk menyesuaikan koordinat pinpoint</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" id="mapCloseBtn">Tutup</button>
+      </div>
+      <div class="map-canvas" id="mapCanvas"></div>
+      <div class="map-foot">
+        <div style="font-size: 12.5px; color: var(--muted);" id="mapCoordsPreview">Koordinat: -7.9666, 112.6326</div>
+        <button type="button" class="btn btn-primary" id="mapConfirmBtn">Konfirmasi Titik</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxR449dRnWXAU-2nzHpLgroBIsg4iwW_lbMslH9wzV51zBOeU9jScTXlO8PzYzQBLgh/exec";
     const ADMIN_WA = "628111013222";
-    const DRIVER_FEE_PER_DAY = 150000;
+    const GOOGLE_MAPS_API_KEY = ""; // Isi API Key jika tersedia; kosong = otomatis fallback ke KM manual
+
+    const DRIVER_FEES = { kota: 200000, jatim: 250000 };
+    const DRIVER_OVERNIGHT_FEE = 150000;
+    const FUEL_TOLERANCE_KM = 10;
+
+    // Profil BBM internal (tersembunyi di UI, tetap dipakai untuk fuelCost & subtotal)
+    const FUEL_PROFILES = {
+      solar_minibus: { type: "Solar", pricePerLiter: 7000, kmPerLiter: 9 },
+      solar_innova:  { type: "Solar", pricePerLiter: 7000, kmPerLiter: 10 },
+      pertamax_lux:  { type: "Pertamax", pricePerLiter: 17000, kmPerLiter: 7 },
+      pertalite_std: { type: "Pertalite", pricePerLiter: 10000, kmPerLiter: 10 }
+    };
 
     let fleetCatalog = [
-      { name: "Toyota Avanza / Xenia", price: 350000, driverOnly: false },
-      { name: "Toyota Innova Reborn", price: 550000, driverOnly: false },
-      { name: "Toyota Innova Zenix", price: 750000, driverOnly: false },
-      { name: "Toyota Hiace Premio", price: 1300000, driverOnly: true },
-      { name: "Toyota Alphard Hybrid", price: 3500000, driverOnly: true },
-      { name: "Honda Brio RS", price: 300000, driverOnly: false }
+      { name: "Toyota Avanza / Xenia", catId: "mpv", price: 350000, driverOnly: false },
+      { name: "Toyota Innova Reborn", catId: "mpv", price: 550000, driverOnly: false },
+      { name: "Toyota Innova Zenix", catId: "mpv", price: 750000, driverOnly: true },
+      { name: "Toyota Hiace Premio", catId: "minibus", price: 1300000, driverOnly: true },
+      { name: "Toyota Alphard Hybrid", catId: "exec", price: 3500000, driverOnly: true },
+      { name: "Honda Brio RS", catId: "hatch", price: 300000, driverOnly: false }
     ];
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const presetVehicle = (urlParams.get("vehicle") || "").trim().toLowerCase();
+    const presetPickupDate = urlParams.get("pickup_date") || "";
+    const presetReturnDate = urlParams.get("return_date") || "";
+    const presetDest = urlParams.get("destination") || "kota";
+
+    let mapsReady = false;
+    let mapsFallbackActive = !GOOGLE_MAPS_API_KEY;
+    let mapsFallbackReason = GOOGLE_MAPS_API_KEY ? "" : "API Key Google Maps belum dikonfigurasi";
+
+    let mapInstance = null;
+    let mapMarker = null;
+    let geocoderInstance = null;
+    let distanceService = null;
+    let activeMapTarget = null; // { card, kind: "pickup" | "dropoff", lat, lng, address }
     let unitCounter = 0;
+
+    function isDriverOnlyName(name) {
+      return /zen[iy]x/i.test(String(name || ""));
+    }
+
+    function isLuxuryUnit(name, catId) {
+      return catId === "exec" || /alphard|vellfire|luxury|lexus/i.test(String(name || ""));
+    }
+
+    function isMinibusUnit(name, catId) {
+      return catId === "minibus" || /hiace|elf|minibus|coaster/i.test(String(name || ""));
+    }
+
+    // Tarif surcharge mengikuti index-v8.html: exec = 200.000, minibus & zenix/zenyx = 50.000
+    function getDriverSurcharge(unit) {
+      if (!unit || !unit.driverOnly) return 0;
+      if (isLuxuryUnit(unit.name, unit.catId)) return 200000;
+      if (isMinibusUnit(unit.name, unit.catId) || isDriverOnlyName(unit.name)) return 50000;
+      return 0;
+    }
+
+    function getFuelProfile(name, catId) {
+      const n = String(name || "").toLowerCase();
+      if (isLuxuryUnit(name, catId)) return FUEL_PROFILES.pertamax_lux;
+      if (isMinibusUnit(name, catId)) return FUEL_PROFILES.solar_minibus;
+      if (n.includes("reborn")) return FUEL_PROFILES.solar_innova;
+      return FUEL_PROFILES.pertalite_std;
+    }
 
     function formatRp(num) {
       return "Rp " + Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -422,10 +473,62 @@
       return diff >= 1 ? diff : 1;
     }
 
-    function buildVehicleOptions() {
-      return fleetCatalog.map((u, idx) =>
-        `<option value="${idx}" data-name="${u.name}" data-price="${u.price}" data-driver-only="${u.driverOnly ? '1' : '0'}">${u.name} — ${formatRp(u.price)}/hari</option>`
-      ).join("");
+    function buildMapsLink(lat, lng) {
+      if (typeof lat !== "number" || typeof lng !== "number") return "";
+      return `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+    }
+
+    function setMapsStatus(text, isWarn) {
+      const el = document.getElementById("mapsStatus");
+      el.textContent = text;
+      el.classList.toggle("warn", !!isWarn);
+    }
+
+    function loadGoogleMapsIfNeeded() {
+      if (!GOOGLE_MAPS_API_KEY) {
+        setMapsStatus("Maps: Fallback Manual", true);
+        return;
+      }
+      setMapsStatus("Maps: Memuat...", true);
+      const timer = setTimeout(() => {
+        if (!mapsReady) {
+          mapsFallbackActive = true;
+          mapsFallbackReason = "Timeout memuat Google Maps API";
+          setMapsStatus("Maps: Fallback Manual", true);
+          syncAllCardsFallbackUI();
+        }
+      }, 7000);
+
+      window.__initNgalamMaps = () => {
+        clearTimeout(timer);
+        mapsReady = true;
+        mapsFallbackActive = false;
+        mapsFallbackReason = "";
+        geocoderInstance = new google.maps.Geocoder();
+        distanceService = new google.maps.DistanceMatrixService();
+        setMapsStatus("Maps: Aktif", false);
+        syncAllCardsFallbackUI();
+      };
+
+      const script = document.createElement("script");
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&callback=__initNgalamMaps`;
+      script.async = true;
+      script.onerror = () => {
+        clearTimeout(timer);
+        mapsFallbackActive = true;
+        mapsFallbackReason = "Gagal memuat skrip Google Maps API";
+        setMapsStatus("Maps: Fallback Manual", true);
+        syncAllCardsFallbackUI();
+      };
+      document.head.appendChild(script);
+    }
+
+    function buildVehicleOptions(matchName = "") {
+      return fleetCatalog.map((u, idx) => {
+        const locked = !!u.driverOnly || isLuxuryUnit(u.name, u.catId) || isMinibusUnit(u.name, u.catId) || isDriverOnlyName(u.name);
+        const selected = matchName && u.name.toLowerCase().includes(matchName) ? " selected" : "";
+        return `<option value="${idx}" data-name="${u.name}" data-cat="${u.catId || ""}" data-price="${u.price}" data-driver-only="${locked ? "1" : "0"}"${selected}>${u.name} — ${formatRp(u.price)}/hari</option>`;
+      }).join("");
     }
 
     async function loadFleetFromApi() {
@@ -437,29 +540,163 @@
           const merged = [];
           ["hatch", "mpv", "exec", "minibus"].forEach(cat => {
             (json.fleet[cat] || []).forEach(item => {
+              const name = item.name;
               merged.push({
-                name: item.name,
+                name,
+                catId: cat,
                 price: Number(item.price) || 350000,
-                driverOnly: Boolean(item.driverOnly)
+                driverOnly: Boolean(item.driverOnly) || cat === "exec" || cat === "minibus" || isDriverOnlyName(name)
               });
             });
           });
           if (merged.length) {
             fleetCatalog = merged;
             document.querySelectorAll(".u-vehicle").forEach(sel => {
-              const prevIdx = sel.selectedIndex;
-              sel.innerHTML = buildVehicleOptions();
-              if (prevIdx >= 0 && prevIdx < sel.options.length) sel.selectedIndex = prevIdx;
+              const prevName = (sel.options[sel.selectedIndex]?.dataset?.name || presetVehicle || "").toLowerCase();
+              sel.innerHTML = buildVehicleOptions(prevName);
             });
             recalculateAll();
-            statusEl.textContent = `Armada Live (${fleetCatalog.length} Unit)`;
+            statusEl.textContent = `Armada Live (${fleetCatalog.length})`;
             return;
           }
         }
-        statusEl.textContent = "Daftar Standar";
+        statusEl.textContent = "Armada Standar";
       } catch (e) {
-        statusEl.textContent = "Daftar Standar";
+        statusEl.textContent = "Armada Standar";
       }
+    }
+
+    function openMapModal(card, kind) {
+      const addrInput = card.querySelector(kind === "pickup" ? ".u-pickup-loc" : ".u-destination");
+      const curLat = Number(card.dataset[kind + "Lat"]);
+      const curLng = Number(card.dataset[kind + "Lng"]);
+      const initLat = Number.isFinite(curLat) && curLat !== 0 ? curLat : -7.9666;
+      const initLng = Number.isFinite(curLng) && curLng !== 0 ? curLng : 112.6326;
+
+      activeMapTarget = { card, kind, lat: initLat, lng: initLng, address: addrInput.value.trim() };
+      document.getElementById("mapModalTitle").textContent =
+        kind === "pickup" ? "Pinpoint Titik Jemput" : "Pinpoint Titik Antar / Tujuan";
+      document.getElementById("mapCoordsPreview").textContent =
+        `Koordinat: ${initLat.toFixed(6)}, ${initLng.toFixed(6)}`;
+
+      const modal = document.getElementById("mapModal");
+      modal.classList.add("open");
+
+      if (!mapsReady || !window.google || !google.maps) {
+        document.getElementById("mapCanvas").innerHTML =
+          `<div style="padding:24px;color:var(--muted);font-size:13.5px;">Google Maps belum aktif (${mapsFallbackReason || "mode manual"}). Tutup modal dan gunakan input jarak manual.</div>`;
+        return;
+      }
+
+      const center = { lat: initLat, lng: initLng };
+      if (!mapInstance) {
+        mapInstance = new google.maps.Map(document.getElementById("mapCanvas"), {
+          center,
+          zoom: 13
+        });
+        mapMarker = new google.maps.Marker({
+          position: center,
+          map: mapInstance,
+          draggable: true
+        });
+        mapMarker.addListener("dragend", () => {
+          const pos = mapMarker.getPosition();
+          if (!activeMapTarget || !pos) return;
+          activeMapTarget.lat = pos.lat();
+          activeMapTarget.lng = pos.lng();
+          document.getElementById("mapCoordsPreview").textContent =
+            `Koordinat: ${pos.lat().toFixed(6)}, ${pos.lng().toFixed(6)}`;
+        });
+      } else {
+        mapInstance.setCenter(center);
+        mapMarker.setPosition(center);
+      }
+
+      if (activeMapTarget.address && geocoderInstance) {
+        geocoderInstance.geocode({ address: activeMapTarget.address + ", Indonesia" }, (results, status) => {
+          if (status === "OK" && results && results[0] && activeMapTarget) {
+            const loc = results[0].geometry.location;
+            mapInstance.setCenter(loc);
+            mapMarker.setPosition(loc);
+            activeMapTarget.lat = loc.lat();
+            activeMapTarget.lng = loc.lng();
+            activeMapTarget.address = results[0].formatted_address;
+            document.getElementById("mapCoordsPreview").textContent =
+              `Koordinat: ${loc.lat().toFixed(6)}, ${loc.lng().toFixed(6)}`;
+          }
+        });
+      }
+    }
+
+    function closeMapModal() {
+      document.getElementById("mapModal").classList.remove("open");
+      activeMapTarget = null;
+    }
+
+    document.getElementById("mapCloseBtn").addEventListener("click", closeMapModal);
+    document.getElementById("mapModal").addEventListener("click", (e) => {
+      if (e.target.id === "mapModal") closeMapModal();
+    });
+
+    document.getElementById("mapConfirmBtn").addEventListener("click", () => {
+      if (!activeMapTarget) return;
+      const { card, kind, lat, lng, address } = activeMapTarget;
+      card.dataset[kind + "Lat"] = String(lat);
+      card.dataset[kind + "Lng"] = String(lng);
+      const addrEl = card.querySelector(kind === "pickup" ? ".u-pickup-loc" : ".u-destination");
+      if (address && !addrEl.value.trim()) addrEl.value = address;
+      const metaEl = card.querySelector(kind === "pickup" ? ".u-pickup-pin-meta" : ".u-dropoff-pin-meta");
+      const link = buildMapsLink(lat, lng);
+      metaEl.innerHTML = `Pinpoint: <a href="${link}" target="_blank" rel="noopener">${lat.toFixed(5)}, ${lng.toFixed(5)}</a>`;
+      closeMapModal();
+      computeDistanceForCard(card);
+    });
+
+    function computeDistanceForCard(card) {
+      const pLat = Number(card.dataset.pickupLat);
+      const pLng = Number(card.dataset.pickupLng);
+      const dLat = Number(card.dataset.dropoffLat);
+      const dLng = Number(card.dataset.dropoffLng);
+      const hasCoords = [pLat, pLng, dLat, dLng].every(n => Number.isFinite(n) && n !== 0);
+
+      if (!mapsReady || !distanceService || !hasCoords) {
+        return;
+      }
+
+      distanceService.getDistanceMatrix({
+        origins: [{ lat: pLat, lng: pLng }],
+        destinations: [{ lat: dLat, lng: dLng }],
+        travelMode: google.maps.TravelMode.DRIVING
+      }, (resp, status) => {
+        if (status === "OK" && resp?.rows?.[0]?.elements?.[0]?.status === "OK") {
+          const meters = resp.rows[0].elements[0].distance.value;
+          const baseKm = Math.max(1, Math.round((meters / 1000) * 10) / 10);
+          card.dataset.apiBaseKm = String(baseKm);
+          card.dataset.apiKmOk = "1";
+          card.querySelector(".u-fallback-banner").classList.remove("show");
+          recalculateAll();
+        } else {
+          card.dataset.apiKmOk = "0";
+          card.dataset.apiBaseKm = "";
+          card.querySelector(".u-fallback-banner").classList.add("show");
+          card.querySelector(".u-manual-km-wrap").classList.add("show");
+          recalculateAll();
+        }
+      });
+    }
+
+    function syncAllCardsFallbackUI() {
+      document.querySelectorAll(".unit-card").forEach(card => {
+        const mode = card.querySelector(".u-mode").value;
+        const apiOk = card.dataset.apiKmOk === "1";
+        const showBanner = mode === "allin" && mapsFallbackActive && !apiOk;
+        const banner = card.querySelector(".u-fallback-banner");
+        const manualWrap = card.querySelector(".u-manual-km-wrap");
+        banner.classList.toggle("show", showBanner);
+        if (showBanner || card.dataset.manualOpen === "1") {
+          manualWrap.classList.add("show");
+        }
+      });
     }
 
     function addUnitCard() {
@@ -469,6 +706,12 @@
       const card = document.createElement("div");
       card.className = "card unit-card";
       card.dataset.id = id;
+      card.dataset.manualOpen = "0";
+      card.dataset.apiKmOk = "0";
+
+      const initPickup = (id === 1 && presetPickupDate) ? presetPickupDate : todayISO(1);
+      const initReturn = (id === 1 && presetReturnDate) ? presetReturnDate : initPickup;
+      const initDest = (id === 1 && (presetDest === "jatim" || presetDest === "kota")) ? presetDest : "kota";
 
       card.innerHTML = `
         <div class="card-header">
@@ -476,17 +719,24 @@
           <button type="button" class="btn btn-danger remove-unit-btn">Hapus</button>
         </div>
 
-        <div class="grid">
+        <div class="grid-3">
           <div>
             <label>Pilih Kendaraan *</label>
-            <select class="u-vehicle">${buildVehicleOptions()}</select>
+            <select class="u-vehicle">${buildVehicleOptions(id === 1 ? presetVehicle : "")}</select>
           </div>
           <div>
             <label>Mode Layanan *</label>
             <select class="u-mode">
-              <option value="allin">All-In (Mobil + Supir + BBM)</option>
-              <option value="driver">Dengan Supir (Tanpa BBM)</option>
+              <option value="allin" selected>All-In (Termasuk BBM)</option>
+              <option value="driver">Dengan Supir</option>
               <option value="self">Lepas Kunci</option>
+            </select>
+          </div>
+          <div>
+            <label>Zona Tujuan Supir</label>
+            <select class="u-dest-zone">
+              <option value="kota"${initDest === "kota" ? " selected" : ""}>Dalam Kota Malang (Rp 200.000/hr)</option>
+              <option value="jatim"${initDest === "jatim" ? " selected" : ""}>Luar Kota Jatim (Rp 250.000/hr)</option>
             </select>
           </div>
         </div>
@@ -494,11 +744,11 @@
         <div class="grid-3" style="margin-top: 14px;">
           <div>
             <label>Tanggal Ambil *</label>
-            <input type="date" class="u-pickup-date" value="${todayISO(1)}" required />
+            <input type="date" class="u-pickup-date" value="${initPickup}" required />
           </div>
           <div>
             <label>Tanggal Kembali *</label>
-            <input type="date" class="u-return-date" value="${todayISO(1)}" required />
+            <input type="date" class="u-return-date" value="${initReturn}" required />
           </div>
           <div>
             <label>Jam Jemput *</label>
@@ -506,38 +756,44 @@
           </div>
         </div>
 
-        <div class="grid" style="margin-top: 14px;">
-          <div>
-            <label>Lokasi Penjemputan *</label>
-            <input type="text" class="u-pickup-loc" placeholder="Contoh: Stasiun Malang / Hotel" required />
-          </div>
-          <div>
-            <label>Tujuan Perjalanan *</label>
-            <input type="text" class="u-destination" placeholder="Contoh: Bromo / Batu / Surabaya" required />
+        <div class="pin-box">
+          <div class="pin-title">Pinpoint Google Maps — Jemput & Antar</div>
+          <div class="grid">
+            <div>
+              <label>Titik Jemput *</label>
+              <div class="pin-row">
+                <input type="text" class="u-pickup-loc" placeholder="Alamat / hotel / stasiun / bandara" required />
+                <button type="button" class="btn btn-sm btn-secondary u-pick-map">Peta</button>
+              </div>
+              <div class="pin-meta u-pickup-pin-meta">Belum dipinpoint</div>
+            </div>
+            <div>
+              <label>Titik Antar / Tujuan *</label>
+              <div class="pin-row">
+                <input type="text" class="u-destination" placeholder="Alamat tujuan / wisata / kota" required />
+                <button type="button" class="btn btn-sm btn-secondary u-drop-map">Peta</button>
+              </div>
+              <div class="pin-meta u-dropoff-pin-meta">Belum dipinpoint</div>
+            </div>
           </div>
         </div>
 
         <div class="allin-box u-allin-box">
-          <div class="allin-header">Kalkulasi BBM Paket All-In</div>
-          <div class="grid-3">
-            <div>
-              <label>Estimasi Jarak 1 Arah (km)</label>
-              <input type="number" class="u-km" min="1" value="60" />
-            </div>
-            <div>
-              <label>Konsumsi BBM (km/L)</label>
-              <input type="number" class="u-kml" min="4" max="30" step="0.5" value="10" />
-            </div>
-            <div>
-              <label>Harga BBM / Liter (Rp)</label>
-              <input type="number" class="u-fuel-price" min="5000" step="100" value="10000" />
-            </div>
+          <div class="allin-header">Paket All-In</div>
+          <div class="fallback-banner u-fallback-banner">
+            Jarak otomatis Google Maps belum tersedia (${mapsFallbackReason || "mode fallback"}). Silakan isi jarak manual di bawah.
           </div>
-          <label class="checkbox-row" style="margin-top: 12px;">
-            <input type="checkbox" class="u-round-trip" checked />
-            <span>Pulang-Pergi (PP) — jarak otomatis dikali 2</span>
-          </label>
-          <div style="font-size: 12px; color: var(--muted); margin-top: 8px;" class="u-fuel-info"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label class="checkbox-row">
+              <input type="checkbox" class="u-round-trip" checked />
+              <span>Pulang-Pergi (PP)</span>
+            </label>
+            <button type="button" class="btn btn-sm btn-secondary u-toggle-manual-km">Input jarak manual</button>
+          </div>
+          <div class="manual-km-wrap u-manual-km-wrap">
+            <label style="margin-top:8px;">Estimasi Jarak 1 Arah (km)</label>
+            <input type="number" class="u-km" min="1" value="60" />
+          </div>
         </div>
 
         <div class="unit-footer">
@@ -553,6 +809,15 @@
         card.remove();
         renumberUnits();
         recalculateAll();
+      });
+
+      card.querySelector(".u-pick-map").addEventListener("click", () => openMapModal(card, "pickup"));
+      card.querySelector(".u-drop-map").addEventListener("click", () => openMapModal(card, "dropoff"));
+
+      card.querySelector(".u-toggle-manual-km").addEventListener("click", () => {
+        const next = card.dataset.manualOpen === "1" ? "0" : "1";
+        card.dataset.manualOpen = next;
+        card.querySelector(".u-manual-km-wrap").classList.toggle("show", next === "1");
       });
 
       card.querySelectorAll("input, select").forEach(el => {
@@ -576,45 +841,95 @@
       const sel = card.querySelector(".u-vehicle");
       const opt = sel.options[sel.selectedIndex];
       const vehicle = opt ? opt.dataset.name : "Unit";
+      const catId = opt ? opt.dataset.cat : "";
       const dailyPrice = opt ? Number(opt.dataset.price) || 0 : 0;
+      const driverOnly = opt ? opt.dataset.driverOnly === "1" : false;
 
-      const serviceMode = card.querySelector(".u-mode").value;
+      const modeSel = card.querySelector(".u-mode");
+      const selfOpt = modeSel.querySelector('option[value="self"]');
+      if (selfOpt) selfOpt.style.display = driverOnly ? "none" : "";
+      if (driverOnly && modeSel.value === "self") modeSel.value = "allin";
+
+      const serviceMode = modeSel.value;
+      const destZone = card.querySelector(".u-dest-zone").value || "kota";
       const pickupDate = card.querySelector(".u-pickup-date").value;
       const returnDate = card.querySelector(".u-return-date").value || pickupDate;
       const pickupTime = card.querySelector(".u-pickup-time").value || "08:00";
       const pickupLocation = card.querySelector(".u-pickup-loc").value.trim();
       const destination = card.querySelector(".u-destination").value.trim();
 
+      const pLat = Number(card.dataset.pickupLat) || null;
+      const pLng = Number(card.dataset.pickupLng) || null;
+      const dLat = Number(card.dataset.dropoffLat) || null;
+      const dLng = Number(card.dataset.dropoffLng) || null;
+      const pickupMapsUrl = (pLat && pLng) ? buildMapsLink(pLat, pLng) : "";
+      const dropoffMapsUrl = (dLat && dLng) ? buildMapsLink(dLat, dLng) : "";
+
       const days = calcDays(pickupDate, returnDate);
+      const feePerDay = DRIVER_FEES[destZone] || DRIVER_FEES.kota;
+      const driverSurcharge = driverOnly ? getDriverSurcharge({ name: vehicle, catId, driverOnly }) : 0;
+
       let subtotal = dailyPrice * days;
+      let driverCost = 0;
+      let overnightNights = 0;
+      let driverOvernight = 0;
+      let baseKm = 0;
+      let adjustedKm = 0;
       let totalKm = 0;
       let roundTrip = false;
       let liters = 0;
       let fuelCost = 0;
+      let distanceSource = "none";
 
-      if (serviceMode === "driver") {
-        subtotal += DRIVER_FEE_PER_DAY * days;
-      } else if (serviceMode === "allin") {
-        subtotal += DRIVER_FEE_PER_DAY * days;
-        const baseKm = Math.max(0, Number(card.querySelector(".u-km").value) || 0);
-        const kml = Math.max(1, Number(card.querySelector(".u-kml").value) || 10);
-        const fuelPrice = Math.max(0, Number(card.querySelector(".u-fuel-price").value) || 10000);
+      if (serviceMode === "driver" || serviceMode === "allin") {
+        driverCost = (feePerDay + driverSurcharge) * days;
+        overnightNights = (days > 1 && destZone === "jatim") ? (days - 1) : 0;
+        driverOvernight = overnightNights * DRIVER_OVERNIGHT_FEE;
+        subtotal += driverCost + driverOvernight;
+      }
+
+      if (serviceMode === "allin") {
+        const apiOk = card.dataset.apiKmOk === "1" && Number(card.dataset.apiBaseKm) > 0;
+        if (apiOk) {
+          baseKm = Number(card.dataset.apiBaseKm);
+          distanceSource = "google_maps";
+        } else {
+          baseKm = Math.max(0, Number(card.querySelector(".u-km").value) || 0);
+          distanceSource = "manual_fallback";
+        }
+        adjustedKm = baseKm + FUEL_TOLERANCE_KM;
         roundTrip = card.querySelector(".u-round-trip").checked;
-        totalKm = roundTrip ? baseKm * 2 : baseKm;
-        liters = Math.round((totalKm / kml) * 10) / 10;
-        fuelCost = Math.round(liters * fuelPrice);
+        totalKm = roundTrip ? adjustedKm * 2 : adjustedKm;
+
+        const profile = getFuelProfile(vehicle, catId);
+        liters = Math.round((totalKm / profile.kmPerLiter) * 10) / 10;
+        fuelCost = Math.round(liters * profile.pricePerLiter);
         subtotal += fuelCost;
       }
 
       return {
         vehicle,
+        catId,
+        driverOnly,
         serviceMode,
+        destZone,
         pickupDate,
         returnDate,
         pickupTime,
         days,
         pickupLocation,
         destination,
+        pickupCoords: (pLat && pLng) ? { lat: pLat, lng: pLng } : null,
+        dropoffCoords: (dLat && dLng) ? { lat: dLat, lng: dLng } : null,
+        pickupMapsUrl,
+        dropoffMapsUrl,
+        driverSurcharge,
+        driverCost,
+        overnightNights,
+        driverOvernight,
+        distanceSource,
+        baseKm,
+        adjustedKm,
         totalKm,
         roundTrip,
         liters,
@@ -632,15 +947,18 @@
         const allinBox = card.querySelector(".u-allin-box");
         allinBox.style.display = u.serviceMode === "allin" ? "block" : "none";
 
-        if (u.serviceMode === "allin") {
-          card.querySelector(".u-fuel-info").textContent =
-            `Total Jarak: ${u.totalKm} km (${u.roundTrip ? "PP" : "1 arah"}) · Estimasi BBM: ${u.liters} L · Biaya BBM: ${formatRp(u.fuelCost)}`;
+        const apiOk = card.dataset.apiKmOk === "1";
+        const showBanner = u.serviceMode === "allin" && mapsFallbackActive && !apiOk;
+        card.querySelector(".u-fallback-banner").classList.toggle("show", showBanner);
+        if (showBanner || card.dataset.manualOpen === "1") {
+          card.querySelector(".u-manual-km-wrap").classList.add("show");
         }
 
         const modeText = u.serviceMode === "allin"
           ? "All-In"
           : (u.serviceMode === "driver" ? "Dengan Supir" : "Lepas Kunci");
-        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}`;
+        const overnightText = u.driverOvernight > 0 ? ` · Inap: ${formatRp(u.driverOvernight)}` : "";
+        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}${overnightText}`;
         card.querySelector(".u-subtotal").textContent = formatRp(u.subtotal);
         grandTotal += u.subtotal;
       });
@@ -671,13 +989,20 @@
         grandTotal += u.subtotal;
       });
 
+      const pinSummary = units.map((u, i) => {
+        const parts = [`Unit #${i + 1} (${u.vehicle})`];
+        if (u.pickupMapsUrl) parts.push(`Jemput: ${u.pickupMapsUrl}`);
+        if (u.dropoffMapsUrl) parts.push(`Antar: ${u.dropoffMapsUrl}`);
+        return parts.join(" | ");
+      }).join(" ; ");
+
       const bookingCode = "NTM-" + Date.now().toString().slice(-6);
       const payload = {
         action: "submit_custom_booking",
         booking_code: bookingCode,
         name,
         phone,
-        notes,
+        notes: [notes, pinSummary ? `Pinpoint: ${pinSummary}` : ""].filter(Boolean).join(" | "),
         total: grandTotal,
         created_at: new Date().toISOString(),
         units
@@ -725,9 +1050,9 @@
       }
     });
 
-    // Inisialisasi awal
     addUnitCard();
     loadFleetFromApi();
+    loadGoogleMapsIfNeeded();
   </script>
 </body>
 </html>
