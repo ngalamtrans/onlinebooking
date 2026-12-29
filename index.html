@@ -223,18 +223,43 @@
     .steps,.rules{grid-template-columns:1fr}
     .menu{display:none}
   }
-     @media (max-width:560px){
+         @media (max-width:560px){
       .wrap{padding:0 14px}
       .fleet,.portfolio-grid,.reviews-grid{grid-template-columns:1fr}
       .row,.choice-grid{grid-template-columns:1fr}
       .form-card{padding:22px}
-      .nav{gap:6px}
-      .nav .brand{font-size:16px;letter-spacing:.3px;white-space:nowrap}
-      .nav .btn{padding:0 9px;height:34px;font-size:11px;white-space:nowrap}
-      .lang-btn{padding:0 6px;height:30px;font-size:11px}
+      .nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:space-between;
+        align-items:center;
+        gap:8px;
+        height:auto;
+        padding:10px 0;
+      }
+      .nav .brand{
+        font-size:18px;
+        letter-spacing:.4px;
+        order:1;
+      }
+      .lang-switch{
+        order:2;
+        margin-left:auto;
+      }
+      .lang-btn{padding:0 8px;height:30px;font-size:11px}
+      .nav .btn{
+        order:3;
+        flex:1 1 calc(50% - 4px);
+        justify-content:center;
+        padding:0 10px;
+        height:36px;
+        font-size:12px;
+        white-space:nowrap;
+      }
       section.block{padding:52px 0}
       .hero-tag strong{font-size:28px}
     }
+
 
   </style>
   <style id="nt-review-add-style">
