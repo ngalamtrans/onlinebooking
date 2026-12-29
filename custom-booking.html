@@ -391,6 +391,10 @@
           <span>Jumlah Unit</span>
           <strong id="sumUnits">1 Unit</strong>
         </div>
+        <div class="summary-row" id="sumDeliveryRow" style="display:none;">
+          <span id="sumDeliveryLabel">Biaya Antar-Jemput</span>
+          <strong id="sumDeliveryFee">Rp 0</strong>
+        </div>
         <div class="summary-row">
           <span>Total Estimasi Sewa</span>
           <span class="summary-total" id="sumTotal">Rp 0</span>
@@ -970,26 +974,32 @@
             </div>
           </div>
 
-          <div class="u-self-delivery-fields" style="display:none; margin-top:12px;">
+                    <div class="u-self-delivery-fields" style="display:none; margin-top:12px;">
             <div class="grid">
               <div>
-                <label>Titik Jemput *</label>
-                <select class="u-self-point">
-                  <option value="">— Pilih titik jemput —</option>
+                <label>Titik Antar Unit *</label>
+                <select class="u-self-dropoff-point">
+                  <option value="">— Pilih titik antar unit —</option>
                   <option value="Stasiun KA Malang">Stasiun KA Malang</option>
                   <option value="Stasiun KA Surabaya">Stasiun KA Surabaya</option>
                   <option value="Bandara ABD Saleh">Bandara ABD Saleh</option>
                   <option value="Bandara Juanda">Bandara Juanda</option>
-                  <option value="Hotel">Hotel</option>
+                  <option value="Hotel Malang">Hotel Malang</option>
+                  <option value="Hotel Surabaya">Hotel Surabaya</option>
                   <option value="Rumah">Rumah</option>
                 </select>
               </div>
               <div>
-                <label>Wilayah Antar-Jemput *</label>
-                <select class="u-self-zone">
-                  <option value="" data-fee="0">— Pilih wilayah —</option>
-                  <option value="Kota Malang & Batu" data-fee="100000">Kota Malang & Batu (Rp 100.000)</option>
-                  <option value="Surabaya" data-fee="300000">Surabaya (Rp 300.000)</option>
+                <label>Titik Jemput Unit *</label>
+                <select class="u-self-pickup-point">
+                  <option value="">— Pilih titik jemput unit —</option>
+                  <option value="Stasiun KA Malang">Stasiun KA Malang</option>
+                  <option value="Stasiun KA Surabaya">Stasiun KA Surabaya</option>
+                  <option value="Bandara ABD Saleh">Bandara ABD Saleh</option>
+                  <option value="Bandara Juanda">Bandara Juanda</option>
+                  <option value="Hotel Malang">Hotel Malang</option>
+                  <option value="Hotel Surabaya">Hotel Surabaya</option>
+                  <option value="Rumah">Rumah</option>
                 </select>
               </div>
               <div class="u-self-hotel-wrap" style="display:none;">
@@ -1011,6 +1021,7 @@
             </div>
           </div>
         </div>
+        
 
         <div class="allin-box u-allin-box">
           <div class="allin-header">Paket All-In</div>
@@ -1147,8 +1158,8 @@
 
       const transmission = card.querySelector(".u-transmission")?.value || "Matic";
       const deliveryMode = card.querySelector(".u-delivery-mode")?.value || "Ambil di kantor";
-      const selfPointSel = card.querySelector(".u-self-point");
-      const selfZoneSel = card.querySelector(".u-self-zone");
+      const selfDropoffSel = card.querySelector(".u-self-dropoff-point");
+      const selfPickupSel = card.querySelector(".u-self-pickup-point");
       const selfHotelWrap = card.querySelector(".u-self-hotel-wrap");
       const selfRoomWrap = card.querySelector(".u-self-room-wrap");
       const selfHotelInput = card.querySelector(".u-self-hotel");
@@ -1169,8 +1180,8 @@
         if (selfDriveBox) selfDriveBox.style.display = "none";
         if (pickupInput) pickupInput.required = true;
         if (destInput) destInput.required = true;
-        if (selfPointSel) selfPointSel.required = false;
-        if (selfZoneSel) selfZoneSel.required = false;
+        if (selfDropoffSel) selfDropoffSel.required = false;
+        if (selfPickupSel) selfPickupSel.required = false;
         if (selfHotelInput) selfHotelInput.required = false;
 
         pickupLocation = pickupInput.value.trim();
@@ -1183,25 +1194,33 @@
 
         const isDelivery = deliveryMode === "Antar-jemput";
         if (selfDeliveryFields) selfDeliveryFields.style.display = isDelivery ? "block" : "none";
-        if (selfPointSel) selfPointSel.required = isDelivery;
-        if (selfZoneSel) selfZoneSel.required = isDelivery;
+        if (selfDropoffSel) selfDropoffSel.required = isDelivery;
+        if (selfPickupSel) selfPickupSel.required = isDelivery;
 
-        const ptVal = selfPointSel ? selfPointSel.value : "";
-        const isHotel = isDelivery && ptVal === "Hotel";
+        const dropVal = selfDropoffSel ? selfDropoffSel.value : "";
+        const pickVal = selfPickupSel ? selfPickupSel.value : "";
+        const isHotel = isDelivery && (dropVal.indexOf("Hotel") !== -1 || pickVal.indexOf("Hotel") !== -1);
         if (selfHotelWrap) selfHotelWrap.style.display = isHotel ? "" : "none";
         if (selfRoomWrap) selfRoomWrap.style.display = isHotel ? "" : "none";
         if (selfHotelInput) selfHotelInput.required = isHotel;
 
         if (isDelivery) {
-          const zOpt = selfZoneSel?.options[selfZoneSel.selectedIndex];
-          selfZone = zOpt ? zOpt.value : "";
-          deliveryFee = zOpt ? (Number(zOpt.dataset.fee) || 0) : 0;
+          const dropLower = dropVal.toLowerCase();
+          if (dropLower.includes("surabaya") || dropLower.includes("juanda")) {
+            selfZone = "Surabaya";
+            deliveryFee = 300000;
+          } else if (dropVal) {
+            selfZone = "Kota Malang & Batu";
+            deliveryFee = 100000;
+          }
+
           selfHotel = selfHotelInput ? selfHotelInput.value.trim() : "";
           selfRoom = selfRoomInput ? selfRoomInput.value.trim() : "";
           selfAddress = selfAddrInput ? selfAddrInput.value.trim() : "";
 
           pickupLocation = [
-            ptVal,
+            dropVal ? `Antar: ${dropVal}` : "",
+            pickVal ? `Jemput Kembali: ${pickVal}` : "",
             selfZone ? `(${selfZone})` : "",
             selfHotel ? `Hotel ${selfHotel}${selfRoom ? " Kamar " + selfRoom : ""}` : "",
             selfAddress
@@ -1211,6 +1230,7 @@
         }
         destination = "Lepas Kunci (" + transmission + ")";
       }
+
 
       const pLat = Number(card.dataset.pickupLat) || null;
       const pLng = Number(card.dataset.pickupLng) || null;
@@ -1304,6 +1324,7 @@
     function recalculateAll() {
       const cards = document.querySelectorAll(".unit-card");
       let grandTotal = 0;
+      let totalDeliveryFee = 0;
 
       cards.forEach(card => {
         const u = getUnitData(card);
@@ -1324,13 +1345,26 @@
         const overnightText = u.driverOvernight > 0 ? ` · Inap: ${formatRp(u.driverOvernight)}` : "";
         const deliveryFeeText = (!u.withDriver && u.deliveryFee > 0) ? ` · Antar: ${formatRp(u.deliveryFee)}` : "";
         card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}${zoneText}${overnightText}${deliveryFeeText}`;
+        card.querySelector(".u-subtotal").textContent = formatRp(u.subtotal);
+
         grandTotal += u.subtotal;
+        totalDeliveryFee += (u.deliveryFee || 0);
       });
 
       document.getElementById("sumUnits").textContent = `${cards.length} Unit`;
+      const sumDelivRow = document.getElementById("sumDeliveryRow");
+      if (sumDelivRow) {
+        if (totalDeliveryFee > 0) {
+          sumDelivRow.style.display = "flex";
+          document.getElementById("sumDeliveryFee").textContent = formatRp(totalDeliveryFee);
+        } else {
+          sumDelivRow.style.display = "none";
+        }
+      }
       document.getElementById("sumTotal").textContent = formatRp(grandTotal);
       document.getElementById("sumDp").textContent = formatRp(Math.round(grandTotal * 0.5));
     }
+
 
     document.getElementById("addUnitBtn").addEventListener("click", addUnitCard);
 
