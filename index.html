@@ -244,6 +244,9 @@
   .nt-rev-msg.bad{background:rgba(255,138,128,.14);color:#FFB4AB}
   @media (max-width:560px){.nt-rev-box{padding:22px}}
   </style>
+  <meta name="theme-color" content="#17181C" />
+  <link rel="manifest" href="./manifest.json" />
+
 </head>
 <body>
   <header class="top">
@@ -1838,6 +1841,12 @@
   });
 })();
   </script>
+    <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+  </script>
+
 </body>
 </html>
 
