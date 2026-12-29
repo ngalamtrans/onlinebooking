@@ -660,19 +660,44 @@
       el.classList.toggle("warn", !!isWarn);
     }
 
-        function loadGoogleMapsIfNeeded() {
+ function loadGoogleMapsIfNeeded() {
+      const cdnBase = ["https:/", "unpkg.com", "leaflet@1.9.4", "dist"].join("/");
+
+      if (!document.getElementById("leaflet-css")) {
+        const link = document.createElement("link");
+        link.id = "leaflet-css";
+        link.rel = "stylesheet";
+        link.href = cdnBase + "/leaflet.css";
+        document.head.appendChild(link);
+      }
+
       if (window.L) {
         mapsReady = true;
         mapsFallbackActive = false;
         mapsFallbackReason = "";
         setMapsStatus("Maps: Aktif (OSM)", false);
-      } else {
+        syncAllCardsFallbackUI();
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = cdnBase + "/leaflet.js";
+      script.async = true;
+      script.onload = () => {
+        mapsReady = true;
+        mapsFallbackActive = false;
+        mapsFallbackReason = "";
+        setMapsStatus("Maps: Aktif (OSM)", false);
+        syncAllCardsFallbackUI();
+      };
+      script.onerror = () => {
         mapsReady = false;
         mapsFallbackActive = true;
         mapsFallbackReason = "Gagal memuat peta OpenStreetMap";
         setMapsStatus("Maps: Mode Manual", true);
-      }
-      syncAllCardsFallbackUI();
+        syncAllCardsFallbackUI();
+      };
+      document.head.appendChild(script);
     }
     function buildVehicleOptions(matchName = "") {
       return fleetCatalog.map((u, idx) => {
@@ -723,7 +748,8 @@
       const previewEl = document.getElementById("mapCoordsPreview");
       previewEl.textContent = "Mencari lokasi...";
       try {
-        const url = "https://openstreetmap.org" + encodeURIComponent(q);
+        const searchHost = ["https:/", "nominatim.openstreetmap.org", "search"].join("/");
+        const url = searchHost + "?format=json&limit=1&countrycodes=id&q=" + encodeURIComponent(q);
         const res = await fetch(url, { headers: { "Accept-Language": "id" } });
         const list = await res.json();
         if (Array.isArray(list) && list.length > 0 && activeMapTarget && mapInstance && mapMarker) {
@@ -868,7 +894,8 @@
       if (!hasCoords) return;
 
       try {
-        const osrmUrl = `https://project-osrm.org{pLng},${pLat};${dLng},${dLat}?overview=false`;
+        const osrmBase = ["https:/", "router.project-osrm.org", "route", "v1", "driving"].join("/");
+        const osrmUrl = `${osrmBase}/${pLng},${pLat};${dLng},${dLat}?overview=false`;
         const res = await fetch(osrmUrl);
         const data = await res.json();
         if (data.code === "Ok" && data.routes && data.routes[0]) {
