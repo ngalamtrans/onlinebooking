@@ -325,6 +325,8 @@
     .map-search-row input { flex: 1; padding: 8px 12px; font-size: 13px; }
     .leaflet-container { z-index: 1; }
   </style>
+  <meta name="theme-color" content="#17181C" />
+  <link rel="manifest" href="./manifest.json" />
 
 </head>
 <body>
@@ -1538,6 +1540,10 @@
     addUnitCard();
     loadFleetFromApi();
     loadGoogleMapsIfNeeded();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
   </script>
 </body>
 </html>
