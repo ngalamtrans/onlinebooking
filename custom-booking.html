@@ -256,6 +256,25 @@
       background: var(--accent);
       border-radius: 8px;
     }
+    
+    .ktp-preview-wrap {
+      display: none;
+      margin-top: 8px;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .ktp-preview-wrap.show { display: flex; }
+    .ktp-preview-wrap img {
+      width: 64px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
 
     /* MODAL MAP PICKER */
     .map-modal {
@@ -325,6 +344,29 @@
             <label for="custPhone">Nomor WhatsApp *</label>
             <input type="tel" id="custPhone" required placeholder="Contoh: 081234567890" />
           </div>
+                    <div>
+            <label for="custSocialPlatform">Platform Media Sosial *</label>
+            <select id="custSocialPlatform" required>
+              <option value="Instagram" selected>Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="X / Twitter">X / Twitter</option>
+              <option value="Threads">Threads</option>
+              <option value="TikTok">TikTok</option>
+            </select>
+          </div>
+          <div>
+            <label for="custSocialHandle">Username / Link Profil Medsos *</label>
+            <input type="text" id="custSocialHandle" required placeholder="Contoh: @budisantoso atau link profil" />
+          </div>
+          <div class="full">
+            <label for="custKtpFile">Upload Foto KTP / Paspor (Wajib) *</label>
+            <input type="file" id="custKtpFile" accept="image/*" required />
+            <div class="ktp-preview-wrap" id="ktpPreviewWrap">
+              <img id="ktpPreviewImg" alt="Preview KTP" />
+              <span id="ktpPreviewInfo" style="font-size:12px;color:var(--muted);">Siap diunggah</span>
+            </div>
+          </div>
+
           <div class="full">
             <label for="custNotes">Catatan Tambahan (Opsional)</label>
             <textarea id="custNotes" rows="2" placeholder="Permintaan khusus, jadwal penerbangan, atau instruksi penjemputan..."></textarea>
@@ -452,6 +494,72 @@
     let distanceService = null;
     let activeMapTarget = null;
     let unitCounter = 0;
+    let ktpCompressed = { base64: "", mime: "" };
+
+    function buildSocialProfileUrl(platform, rawHandle) {
+      const val = String(rawHandle || "").trim();
+      if (!val) return "";
+      if (/^https?:\/\//i.test(val)) return val;
+      const clean = val.replace(/^@+/, "");
+      const base = "https://";
+      if (platform === "Instagram") return base + "https://instagram.com" + clean;
+      if (platform === "Facebook") return base + "https://facebook.com" + clean;
+      if (platform === "X / Twitter") return base + "https://x.com" + clean;
+      if (platform === "Threads") return base + "threads.net/@" + clean;
+      if (platform === "TikTok") return base + "https://tiktok.com@" + clean;
+      return val;
+    }
+
+    function compressKtpImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Gagal membaca file KTP."));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("File bukan gambar yang valid."));
+          img.onload = () => {
+            const maxDim = 1280;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+            const base64 = dataUrl.split(",")[1] || "";
+            resolve({ base64, mime: "image/jpeg", dataUrl });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("custKtpFile").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      const wrap = document.getElementById("ktpPreviewWrap");
+      if (!file) {
+        ktpCompressed = { base64: "", mime: "" };
+        wrap.classList.remove("show");
+        return;
+      }
+      try {
+        const res = await compressKtpImage(file);
+        ktpCompressed = { base64: res.base64, mime: res.mime };
+        document.getElementById("ktpPreviewImg").src = res.dataUrl;
+        document.getElementById("ktpPreviewInfo").textContent = `${file.name} (Terkompresi siap kirim)`;
+        wrap.classList.add("show");
+      } catch (err) {
+        ktpCompressed = { base64: "", mime: "" };
+        wrap.classList.remove("show");
+        alert(err.message);
+      }
+    });
 
     function isDriverOnlyName(name) {
       return /zen[iy]x/i.test(String(name || ""));
@@ -1078,6 +1186,15 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const notes = document.getElementById("custNotes").value.trim();
+      const socialPlatform = document.getElementById("custSocialPlatform").value;
+      const socialHandle = document.getElementById("custSocialHandle").value.trim();
+      const socialUrl = buildSocialProfileUrl(socialPlatform, socialHandle);
+
+      if (!socialHandle || !ktpCompressed.base64) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Harap lengkapi akun media sosial dan unggah foto KTP/Paspor Anda.";
+        return;
+      }
 
       const units = [];
       let grandTotal = 0;
@@ -1107,6 +1224,12 @@
         booking_code: bookingCode,
         name,
         phone,
+        social_platform: socialPlatform,
+        social_handle: socialHandle,
+        social_url: socialUrl,
+        ktp_base64: ktpCompressed.base64,
+        ktp_mime: ktpCompressed.mime,
+
         notes: [notes, pinSummary ? `Pinpoint: ${pinSummary}` : ""].filter(Boolean).join(" | "),
         total: grandTotal,
         created_at: new Date().toISOString(),
