@@ -660,8 +660,8 @@
       el.classList.toggle("warn", !!isWarn);
     }
 
- function loadGoogleMapsIfNeeded() {
-      const cdnBase = ["https:/", "unpkg.com", "leaflet@1.9.4", "dist"].join("/");
+    function loadGoogleMapsIfNeeded() {
+      const cdnBase = ["https:/", "cdn.jsdelivr.net", "npm", "leaflet@1.9.4", "dist"].join("/");
 
       if (!document.getElementById("leaflet-css")) {
         const link = document.createElement("link");
@@ -680,7 +680,10 @@
         return;
       }
 
+      if (document.getElementById("leaflet-js")) return;
+
       const script = document.createElement("script");
+      script.id = "leaflet-js";
       script.src = cdnBase + "/leaflet.js";
       script.async = true;
       script.onload = () => {
@@ -699,6 +702,7 @@
       };
       document.head.appendChild(script);
     }
+
     function buildVehicleOptions(matchName = "") {
       return fleetCatalog.map((u, idx) => {
         const locked = !!u.driverOnly || isLuxuryUnit(u.name, u.catId) || isMinibusUnit(u.name, u.catId) || isDriverOnlyName(u.name);
