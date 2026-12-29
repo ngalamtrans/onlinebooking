@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ngalamtrans.twa",
+        "sha256_cert_fingerprints": ["B5:DA:34:AD:CE:CD:0E:3A:82:87:4F:AB:27:86:3A:62:F3:03:59:83:3D:EB:66:C3:56:DE:8D:E3:5C:B7:9E:48"]
+      }
+    }]
