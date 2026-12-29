@@ -676,6 +676,48 @@
       }
       syncAllCardsFallbackUI();
     }
+    function buildVehicleOptions(matchName = "") {
+      return fleetCatalog.map((u, idx) => {
+        const locked = !!u.driverOnly || isLuxuryUnit(u.name, u.catId) || isMinibusUnit(u.name, u.catId) || isDriverOnlyName(u.name);
+        const selected = matchName && u.name.toLowerCase().includes(matchName) ? " selected" : "";
+        return `<option value="${idx}" data-name="${u.name}" data-cat="${u.catId || ""}" data-price="${u.price}" data-driver-only="${locked ? "1" : "0"}"${selected}>${u.name} — ${formatRp(u.price)}/hari</option>`;
+      }).join("");
+    }
+
+    async function loadFleetFromApi() {
+      const statusEl = document.getElementById("fleetStatus");
+      try {
+        const res = await fetch(FLEET_API_URL);
+        const json = await res.json();
+        if (json.status === "success" && json.fleet) {
+          const merged = [];
+          ["hatch", "mpv", "exec", "minibus"].forEach(cat => {
+            (json.fleet[cat] || []).forEach(item => {
+              const name = item.name;
+              merged.push({
+                name,
+                catId: cat,
+                price: Number(item.price) || 350000,
+                driverOnly: Boolean(item.driverOnly) || cat === "exec" || cat === "minibus" || isDriverOnlyName(name)
+              });
+            });
+          });
+          if (merged.length) {
+            fleetCatalog = merged;
+            document.querySelectorAll(".u-vehicle").forEach(sel => {
+              const prevName = (sel.options[sel.selectedIndex]?.dataset?.name || presetVehicle || "").toLowerCase();
+              sel.innerHTML = buildVehicleOptions(prevName);
+            });
+            recalculateAll();
+            statusEl.textContent = `Armada Live (${fleetCatalog.length})`;
+            return;
+          }
+        }
+        statusEl.textContent = "Armada Standar";
+      } catch (e) {
+        statusEl.textContent = "Armada Standar";
+      }
+    }
 
     async function searchOsmLocation(queryText) {
       const q = String(queryText || "").trim();
