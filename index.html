@@ -223,15 +223,14 @@
     .steps,.rules{grid-template-columns:1fr}
     .menu{display:none}
   }
-      @media (max-width:560px){
+          @media (max-width:560px){
       .wrap{padding:0 14px !important}
       .fleet,.portfolio-grid,.reviews-grid{grid-template-columns:1fr !important}
       .row,.choice-grid{grid-template-columns:1fr !important}
       .form-card{padding:22px !important}
       .nav{
-        display:flex !important;
-        flex-wrap:wrap !important;
-        justify-content:space-between !important;
+        display:grid !important;
+        grid-template-columns:1fr auto !important;
         align-items:center !important;
         gap:8px !important;
         height:auto !important;
@@ -240,32 +239,38 @@
       .nav .logo{
         font-size:18px !important;
         letter-spacing:.4px !important;
-        order:1 !important;
-        flex:0 0 auto !important;
+        justify-self:start !important;
       }
       .nav-actions{
         display:contents !important;
       }
       .lang-switch{
-        order:2 !important;
-        margin-left:auto !important;
-        flex:0 0 auto !important;
+        justify-self:end !important;
       }
       .lang-btn{padding:0 8px !important;height:30px !important;font-size:11px !important}
-      .nav .btn, .nav-actions .btn{
-        order:3 !important;
-        flex:1 1 46% !important;
-        max-width:calc(50% - 4px) !important;
+      .nav-actions > a,
+      .nav-actions > button,
+      .nav .btn{
+        grid-row:2 !important;
+        width:100% !important;
+        max-width:none !important;
         justify-content:center !important;
         padding:0 8px !important;
         height:36px !important;
         font-size:12px !important;
         white-space:nowrap !important;
       }
+      .nav-actions > a:first-of-type,
+      .nav-actions > button:first-of-type{
+        grid-column:1 !important;
+      }
+      .nav-actions > a:last-of-type,
+      .nav-actions > button:last-of-type{
+        grid-column:2 !important;
+      }
       section.block{padding:52px 0 !important}
       .hero-tag strong{font-size:28px !important}
     }
-
 
       section.block{padding:52px 0}
       .hero-tag strong{font-size:28px}
