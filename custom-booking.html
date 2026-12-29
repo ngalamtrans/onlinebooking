@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
+    <link rel="stylesheet" href="https://unpkg.com" />
+  <script src="https://unpkg.com"></script>
+  <style>
+    .map-search-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .map-search-row input { flex: 1; padding: 8px 12px; font-size: 13px; }
+    .leaflet-container { z-index: 1; }
+  </style>
+
+  <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Booking Multi-Unit & All-In | ngalamtrans</title>
@@ -434,6 +448,11 @@
         </div>
         <button type="button" class="btn btn-sm btn-secondary" id="mapCloseBtn">Tutup</button>
       </div>
+      <div class="map-search-row">
+        <input type="text" id="mapSearchInput" placeholder="Cari tempat (misal: Stasiun Malang, Hotel Tugu, Jatim Park 2)..." />
+        <button type="button" class="btn btn-sm btn-primary" id="mapSearchBtn">Cari</button>
+      </div>
+
       <div class="map-canvas" id="mapCanvas"></div>
       <div class="map-foot">
         <div style="font-size: 12.5px; color: var(--muted);" id="mapCoordsPreview">Koordinat: -7.9666, 112.6326</div>
@@ -643,85 +662,45 @@
       el.classList.toggle("warn", !!isWarn);
     }
 
-    function loadGoogleMapsIfNeeded() {
-      if (!GOOGLE_MAPS_API_KEY) {
-        setMapsStatus("Maps: Fallback Manual", true);
-        return;
-      }
-      setMapsStatus("Maps: Memuat...", true);
-      const timer = setTimeout(() => {
-        if (!mapsReady) {
-          mapsFallbackActive = true;
-          mapsFallbackReason = "Timeout memuat Google Maps API";
-          setMapsStatus("Maps: Fallback Manual", true);
-          syncAllCardsFallbackUI();
-        }
-      }, 7000);
-
-      window.__initNgalamMaps = () => {
-        clearTimeout(timer);
+        function loadGoogleMapsIfNeeded() {
+      if (window.L) {
         mapsReady = true;
         mapsFallbackActive = false;
         mapsFallbackReason = "";
-        geocoderInstance = new google.maps.Geocoder();
-        distanceService = new google.maps.DistanceMatrixService();
-        setMapsStatus("Maps: Aktif", false);
-        syncAllCardsFallbackUI();
-      };
-
-      const script = document.createElement("script");
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&callback=__initNgalamMaps`;
-      script.async = true;
-      script.onerror = () => {
-        clearTimeout(timer);
+        setMapsStatus("Maps: Aktif (OSM)", false);
+      } else {
+        mapsReady = false;
         mapsFallbackActive = true;
-        mapsFallbackReason = "Gagal memuat skrip Google Maps API";
-        setMapsStatus("Maps: Fallback Manual", true);
-        syncAllCardsFallbackUI();
-      };
-      document.head.appendChild(script);
+        mapsFallbackReason = "Gagal memuat peta OpenStreetMap";
+        setMapsStatus("Maps: Mode Manual", true);
+      }
+      syncAllCardsFallbackUI();
     }
 
-    function buildVehicleOptions(matchName = "") {
-      return fleetCatalog.map((u, idx) => {
-        const locked = !!u.driverOnly || isLuxuryUnit(u.name, u.catId) || isMinibusUnit(u.name, u.catId) || isDriverOnlyName(u.name);
-        const selected = matchName && u.name.toLowerCase().includes(matchName) ? " selected" : "";
-        return `<option value="${idx}" data-name="${u.name}" data-cat="${u.catId || ""}" data-price="${u.price}" data-driver-only="${locked ? "1" : "0"}"${selected}>${u.name} — ${formatRp(u.price)}/hari</option>`;
-      }).join("");
-    }
-
-    async function loadFleetFromApi() {
-      const statusEl = document.getElementById("fleetStatus");
+    async function searchOsmLocation(queryText) {
+      const q = String(queryText || "").trim();
+      if (!q) return;
+      const previewEl = document.getElementById("mapCoordsPreview");
+      previewEl.textContent = "Mencari lokasi...";
       try {
-        const res = await fetch(FLEET_API_URL);
-        const json = await res.json();
-        if (json.status === "success" && json.fleet) {
-          const merged = [];
-          ["hatch", "mpv", "exec", "minibus"].forEach(cat => {
-            (json.fleet[cat] || []).forEach(item => {
-              const name = item.name;
-              merged.push({
-                name,
-                catId: cat,
-                price: Number(item.price) || 350000,
-                driverOnly: Boolean(item.driverOnly) || cat === "exec" || cat === "minibus" || isDriverOnlyName(name)
-              });
-            });
-          });
-          if (merged.length) {
-            fleetCatalog = merged;
-            document.querySelectorAll(".u-vehicle").forEach(sel => {
-              const prevName = (sel.options[sel.selectedIndex]?.dataset?.name || presetVehicle || "").toLowerCase();
-              sel.innerHTML = buildVehicleOptions(prevName);
-            });
-            recalculateAll();
-            statusEl.textContent = `Armada Live (${fleetCatalog.length})`;
-            return;
-          }
+        const url = "https://openstreetmap.org" + encodeURIComponent(q);
+        const res = await fetch(url, { headers: { "Accept-Language": "id" } });
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0 && activeMapTarget && mapInstance && mapMarker) {
+          const lat = parseFloat(list[0].lat);
+          const lng = parseFloat(list[0].lon);
+          const pos = [lat, lng];
+          mapInstance.setView(pos, 15);
+          mapMarker.setLatLng(pos);
+          activeMapTarget.lat = lat;
+          activeMapTarget.lng = lng;
+          activeMapTarget.address = list[0].display_name.split(",").slice(0, 3).join(",").trim();
+          previewEl.textContent = `Koordinat: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        } else {
+          previewEl.textContent = "Lokasi tidak ditemukan — silakan geser pin atau klik langsung di peta.";
         }
-        statusEl.textContent = "Armada Standar";
-      } catch (e) {
-        statusEl.textContent = "Armada Standar";
+      } catch (_) {
+        previewEl.textContent = "Pencarian sibuk — silakan geser pin atau klik langsung di peta.";
       }
     }
 
@@ -734,61 +713,63 @@
       const curLng = Number(card.dataset[kind + "Lng"]);
       const initLat = Number.isFinite(curLat) && curLat !== 0 ? curLat : -7.9666;
       const initLng = Number.isFinite(curLng) && curLng !== 0 ? curLng : 112.6326;
+      const initAddr = (addrInput?.value || "").trim();
 
-      activeMapTarget = { card, kind, lat: initLat, lng: initLng, address: (addrInput?.value || "").trim() };
+      activeMapTarget = { card, kind, lat: initLat, lng: initLng, address: initAddr };
       document.getElementById("mapModalTitle").textContent = isSelfDrive
         ? "Pinpoint Lokasi Serah Terima"
         : (kind === "pickup" ? "Pinpoint Titik Jemput" : "Pinpoint Titik Antar / Tujuan");
-
       document.getElementById("mapCoordsPreview").textContent =
         `Koordinat: ${initLat.toFixed(6)}, ${initLng.toFixed(6)}`;
+      document.getElementById("mapSearchInput").value = initAddr;
 
       const modal = document.getElementById("mapModal");
       modal.classList.add("open");
 
-      if (!mapsReady || !window.google || !google.maps) {
+      if (!window.L) {
         document.getElementById("mapCanvas").innerHTML =
-          `<div style="padding:24px;color:var(--muted);font-size:13.5px;">Google Maps belum aktif (${mapsFallbackReason || "mode manual"}). Tutup modal dan gunakan input jarak manual.</div>`;
+          `<div style="padding:24px;color:var(--muted);font-size:13.5px;">Peta gagal dimuat. Tutup modal dan gunakan input jarak manual.</div>`;
         return;
       }
 
-      const center = { lat: initLat, lng: initLng };
+      const center = [initLat, initLng];
       if (!mapInstance) {
-        mapInstance = new google.maps.Map(document.getElementById("mapCanvas"), {
-          center,
-          zoom: 13
-        });
-        mapMarker = new google.maps.Marker({
-          position: center,
-          map: mapInstance,
-          draggable: true
-        });
-        mapMarker.addListener("dragend", () => {
-          const pos = mapMarker.getPosition();
-          if (!activeMapTarget || !pos) return;
-          activeMapTarget.lat = pos.lat();
-          activeMapTarget.lng = pos.lng();
+        mapInstance = L.map("mapCanvas").setView(center, 14);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(mapInstance);
+
+        mapMarker = L.marker(center, { draggable: true }).addTo(mapInstance);
+
+        const updatePos = (lat, lng) => {
+          if (!activeMapTarget) return;
+          activeMapTarget.lat = lat;
+          activeMapTarget.lng = lng;
           document.getElementById("mapCoordsPreview").textContent =
-            `Koordinat: ${pos.lat().toFixed(6)}, ${pos.lng().toFixed(6)}`;
+            `Koordinat: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        };
+
+        mapMarker.on("dragend", () => {
+          const p = mapMarker.getLatLng();
+          updatePos(p.lat, p.lng);
+        });
+
+        mapInstance.on("click", (e) => {
+          mapMarker.setLatLng(e.latlng);
+          updatePos(e.latlng.lat, e.latlng.lng);
         });
       } else {
-        mapInstance.setCenter(center);
-        mapMarker.setPosition(center);
+        mapInstance.setView(center, 14);
+        mapMarker.setLatLng(center);
       }
 
-      if (activeMapTarget.address && geocoderInstance) {
-        geocoderInstance.geocode({ address: activeMapTarget.address + ", Indonesia" }, (results, status) => {
-          if (status === "OK" && results && results[0] && activeMapTarget) {
-            const loc = results[0].geometry.location;
-            mapInstance.setCenter(loc);
-            mapMarker.setPosition(loc);
-            activeMapTarget.lat = loc.lat();
-            activeMapTarget.lng = loc.lng();
-            activeMapTarget.address = results[0].formatted_address;
-            document.getElementById("mapCoordsPreview").textContent =
-              `Koordinat: ${loc.lat().toFixed(6)}, ${loc.lng().toFixed(6)}`;
-          }
-        });
+      setTimeout(() => {
+        if (mapInstance) mapInstance.invalidateSize();
+      }, 150);
+
+      if (initAddr && !(Number.isFinite(curLat) && curLat !== 0)) {
+        searchOsmLocation(initAddr);
       }
     }
 
@@ -797,12 +778,22 @@
       activeMapTarget = null;
     }
 
+    document.getElementById("mapSearchBtn").addEventListener("click", () => {
+      searchOsmLocation(document.getElementById("mapSearchInput").value);
+    });
+    document.getElementById("mapSearchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchOsmLocation(e.target.value);
+      }
+    });
+
     document.getElementById("mapCloseBtn").addEventListener("click", closeMapModal);
     document.getElementById("mapModal").addEventListener("click", (e) => {
       if (e.target.id === "mapModal") closeMapModal();
     });
 
-        document.getElementById("mapConfirmBtn").addEventListener("click", () => {
+    document.getElementById("mapConfirmBtn").addEventListener("click", () => {
       if (!activeMapTarget) return;
       const { card, kind, lat, lng, address } = activeMapTarget;
       const isSelfDrive = !card.querySelector(".u-with-driver")?.checked;
@@ -827,35 +818,35 @@
       recalculateAll();
     });
 
-    function computeDistanceForCard(card) {
+    async function computeDistanceForCard(card) {
       const pLat = Number(card.dataset.pickupLat);
       const pLng = Number(card.dataset.pickupLng);
       const dLat = Number(card.dataset.dropoffLat);
       const dLng = Number(card.dataset.dropoffLng);
       const hasCoords = [pLat, pLng, dLat, dLng].every(n => Number.isFinite(n) && n !== 0);
 
-      if (!mapsReady || !distanceService || !hasCoords) return;
+      if (!hasCoords) return;
 
-      distanceService.getDistanceMatrix({
-        origins: [{ lat: pLat, lng: pLng }],
-        destinations: [{ lat: dLat, lng: dLng }],
-        travelMode: google.maps.TravelMode.DRIVING
-      }, (resp, status) => {
-        if (status === "OK" && resp?.rows?.[0]?.elements?.[0]?.status === "OK") {
-          const meters = resp.rows[0].elements[0].distance.value;
+      try {
+        const osrmUrl = `https://project-osrm.org{pLng},${pLat};${dLng},${dLat}?overview=false`;
+        const res = await fetch(osrmUrl);
+        const data = await res.json();
+        if (data.code === "Ok" && data.routes && data.routes[0]) {
+          const meters = data.routes[0].distance;
           const baseKm = Math.max(1, Math.round((meters / 1000) * 10) / 10);
           card.dataset.apiBaseKm = String(baseKm);
           card.dataset.apiKmOk = "1";
           card.querySelector(".u-fallback-banner").classList.remove("show");
           recalculateAll();
-        } else {
-          card.dataset.apiKmOk = "0";
-          card.dataset.apiBaseKm = "";
-          card.querySelector(".u-fallback-banner").classList.add("show");
-          card.querySelector(".u-manual-km-wrap").classList.add("show");
-          recalculateAll();
+          return;
         }
-      });
+      } catch (_) {}
+
+      card.dataset.apiKmOk = "0";
+      card.dataset.apiBaseKm = "";
+      card.querySelector(".u-fallback-banner").classList.add("show");
+      card.querySelector(".u-manual-km-wrap").classList.add("show");
+      recalculateAll();
     }
 
     function syncAllCardsFallbackUI() {
