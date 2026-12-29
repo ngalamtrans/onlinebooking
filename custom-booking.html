@@ -722,15 +722,20 @@
     }
 
     function openMapModal(card, kind) {
-      const addrInput = card.querySelector(kind === "pickup" ? ".u-pickup-loc" : ".u-destination");
+      const isSelfDrive = !card.querySelector(".u-with-driver")?.checked;
+      const addrInput = isSelfDrive
+        ? card.querySelector(".u-self-address")
+        : card.querySelector(kind === "pickup" ? ".u-pickup-loc" : ".u-destination");
       const curLat = Number(card.dataset[kind + "Lat"]);
       const curLng = Number(card.dataset[kind + "Lng"]);
       const initLat = Number.isFinite(curLat) && curLat !== 0 ? curLat : -7.9666;
       const initLng = Number.isFinite(curLng) && curLng !== 0 ? curLng : 112.6326;
 
-      activeMapTarget = { card, kind, lat: initLat, lng: initLng, address: addrInput.value.trim() };
-      document.getElementById("mapModalTitle").textContent =
-        kind === "pickup" ? "Pinpoint Titik Jemput" : "Pinpoint Titik Antar / Tujuan";
+      activeMapTarget = { card, kind, lat: initLat, lng: initLng, address: (addrInput?.value || "").trim() };
+      document.getElementById("mapModalTitle").textContent = isSelfDrive
+        ? "Pinpoint Lokasi Serah Terima"
+        : (kind === "pickup" ? "Pinpoint Titik Jemput" : "Pinpoint Titik Antar / Tujuan");
+
       document.getElementById("mapCoordsPreview").textContent =
         `Koordinat: ${initLat.toFixed(6)}, ${initLng.toFixed(6)}`;
 
@@ -793,18 +798,28 @@
       if (e.target.id === "mapModal") closeMapModal();
     });
 
-    document.getElementById("mapConfirmBtn").addEventListener("click", () => {
+        document.getElementById("mapConfirmBtn").addEventListener("click", () => {
       if (!activeMapTarget) return;
       const { card, kind, lat, lng, address } = activeMapTarget;
+      const isSelfDrive = !card.querySelector(".u-with-driver")?.checked;
       card.dataset[kind + "Lat"] = String(lat);
       card.dataset[kind + "Lng"] = String(lng);
-      const addrEl = card.querySelector(kind === "pickup" ? ".u-pickup-loc" : ".u-destination");
-      if (address && !addrEl.value.trim()) addrEl.value = address;
-      const metaEl = card.querySelector(kind === "pickup" ? ".u-pickup-pin-meta" : ".u-dropoff-pin-meta");
+
+      const addrEl = isSelfDrive
+        ? card.querySelector(".u-self-address")
+        : card.querySelector(kind === "pickup" ? ".u-pickup-loc" : ".u-destination");
+      if (address && addrEl && !addrEl.value.trim()) addrEl.value = address;
+
+      const metaEl = isSelfDrive
+        ? card.querySelector(".u-self-pin-meta")
+        : card.querySelector(kind === "pickup" ? ".u-pickup-pin-meta" : ".u-dropoff-pin-meta");
       const link = buildMapsLink(lat, lng);
-      metaEl.innerHTML = `Pinpoint: <a href="${link}" target="_blank" rel="noopener">${lat.toFixed(5)}, ${lng.toFixed(5)}</a>`;
+      if (metaEl) {
+        metaEl.innerHTML = `Pinpoint: <a href="${link}" target="_blank" rel="noopener">${lat.toFixed(5)}, ${lng.toFixed(5)}</a>`;
+      }
+
       closeMapModal();
-      computeDistanceForCard(card);
+      if (!isSelfDrive) computeDistanceForCard(card);
       recalculateAll();
     });
 
@@ -912,7 +927,8 @@
           </div>
         </div>
 
-        <div class="pin-box">
+                <!-- MODE DENGAN SUPIR / ALL-IN: JEMPUT & ANTAR -->
+        <div class="pin-box u-driver-route-box">
           <div class="pin-title">Pinpoint Google Maps — Jemput & Antar</div>
           <div class="grid">
             <div>
@@ -930,6 +946,68 @@
                 <button type="button" class="btn btn-sm btn-secondary u-drop-map">Peta</button>
               </div>
               <div class="pin-meta u-dropoff-pin-meta">Belum dipinpoint</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE LEPAS KUNCI: TRANSMISI & LOKASI SERAH TERIMA -->
+        <div class="pin-box u-self-drive-box" style="display:none;">
+          <div class="pin-title">Opsi Lepas Kunci — Transmisi & Lokasi Serah Terima</div>
+          <div class="grid">
+            <div>
+              <label>Transmisi *</label>
+              <select class="u-transmission">
+                <option value="Matic" selected>Matic — Lebih mudah di kota</option>
+                <option value="Manual">Manual — Lebih hemat bahan bakar</option>
+              </select>
+            </div>
+            <div>
+              <label>Lokasi Serah Terima *</label>
+              <select class="u-delivery-mode">
+                <option value="Ambil di kantor" selected>Ambil di kantor (Gratis)</option>
+                <option value="Antar-jemput">Antar-jemput (Diantar ke alamat Anda)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="u-self-delivery-fields" style="display:none; margin-top:12px;">
+            <div class="grid">
+              <div>
+                <label>Titik Jemput *</label>
+                <select class="u-self-point">
+                  <option value="">— Pilih titik jemput —</option>
+                  <option value="Stasiun KA Malang">Stasiun KA Malang</option>
+                  <option value="Stasiun KA Surabaya">Stasiun KA Surabaya</option>
+                  <option value="Bandara ABD Saleh">Bandara ABD Saleh</option>
+                  <option value="Bandara Juanda">Bandara Juanda</option>
+                  <option value="Hotel">Hotel</option>
+                  <option value="Rumah">Rumah</option>
+                </select>
+              </div>
+              <div>
+                <label>Wilayah Antar-Jemput *</label>
+                <select class="u-self-zone">
+                  <option value="" data-fee="0">— Pilih wilayah —</option>
+                  <option value="Kota Malang & Batu" data-fee="100000">Kota Malang & Batu (Rp 100.000)</option>
+                  <option value="Surabaya" data-fee="300000">Surabaya (Rp 300.000)</option>
+                </select>
+              </div>
+              <div class="u-self-hotel-wrap" style="display:none;">
+                <label>Nama Hotel *</label>
+                <input type="text" class="u-self-hotel" placeholder="Isi nama hotel" />
+              </div>
+              <div class="u-self-room-wrap" style="display:none;">
+                <label>Nomor Kamar</label>
+                <input type="text" class="u-self-room" placeholder="Isi nomor kamar" />
+              </div>
+              <div class="full">
+                <label>Detail Alamat & Pinpoint (Opsional)</label>
+                <div class="pin-row">
+                  <input type="text" class="u-self-address" placeholder="Isi alamat lengkap untuk antar-jemput" />
+                  <button type="button" class="btn btn-sm btn-secondary u-self-map">Peta</button>
+                </div>
+                <div class="pin-meta u-self-pin-meta">Belum dipinpoint</div>
+              </div>
             </div>
           </div>
         </div>
@@ -969,6 +1047,10 @@
 
       card.querySelector(".u-pick-map").addEventListener("click", () => openMapModal(card, "pickup"));
       card.querySelector(".u-drop-map").addEventListener("click", () => openMapModal(card, "dropoff"));
+      const selfMapBtn = card.querySelector(".u-self-map");
+      if (selfMapBtn) {
+        selfMapBtn.addEventListener("click", () => openMapModal(card, "pickup"));
+      }
 
       card.querySelector(".u-toggle-manual-km").addEventListener("click", () => {
         const next = card.dataset.manualOpen === "1" ? "0" : "1";
@@ -1021,7 +1103,7 @@
     }
 
     function getUnitData(card) {
-      const sel = card.querySelector(".u-vehicle");
+            const sel = card.querySelector(".u-vehicle");
       const opt = sel.options[sel.selectedIndex];
       const vehicle = opt ? opt.dataset.name : "Unit";
       const catId = opt ? opt.dataset.cat : "";
@@ -1047,7 +1129,6 @@
       }
       const serviceMode = modeSel.value;
 
-      // Label waktu dinamis berdasarkan status supir
       const timeLabel = card.querySelector(".u-time-label");
       if (timeLabel) {
         timeLabel.textContent = withDriver
@@ -1058,22 +1139,92 @@
       const pickupDate = card.querySelector(".u-pickup-date").value;
       const returnDate = card.querySelector(".u-return-date").value || pickupDate;
       const pickupTime = clampTimeRange(card.querySelector(".u-pickup-time").value || TIME_DEFAULT);
-      const pickupLocation = card.querySelector(".u-pickup-loc").value.trim();
-      const destination = card.querySelector(".u-destination").value.trim();
+
+      const driverRouteBox = card.querySelector(".u-driver-route-box");
+      const selfDriveBox = card.querySelector(".u-self-drive-box");
+      const pickupInput = card.querySelector(".u-pickup-loc");
+      const destInput = card.querySelector(".u-destination");
+
+      const transmission = card.querySelector(".u-transmission")?.value || "Matic";
+      const deliveryMode = card.querySelector(".u-delivery-mode")?.value || "Ambil di kantor";
+      const selfPointSel = card.querySelector(".u-self-point");
+      const selfZoneSel = card.querySelector(".u-self-zone");
+      const selfHotelWrap = card.querySelector(".u-self-hotel-wrap");
+      const selfRoomWrap = card.querySelector(".u-self-room-wrap");
+      const selfHotelInput = card.querySelector(".u-self-hotel");
+      const selfRoomInput = card.querySelector(".u-self-room");
+      const selfAddrInput = card.querySelector(".u-self-address");
+      const selfDeliveryFields = card.querySelector(".u-self-delivery-fields");
+
+      let pickupLocation = "";
+      let destination = "";
+      let deliveryFee = 0;
+      let selfZone = "";
+      let selfHotel = "";
+      let selfRoom = "";
+      let selfAddress = "";
+
+      if (withDriver) {
+        if (driverRouteBox) driverRouteBox.style.display = "";
+        if (selfDriveBox) selfDriveBox.style.display = "none";
+        if (pickupInput) pickupInput.required = true;
+        if (destInput) destInput.required = true;
+        if (selfPointSel) selfPointSel.required = false;
+        if (selfZoneSel) selfZoneSel.required = false;
+        if (selfHotelInput) selfHotelInput.required = false;
+
+        pickupLocation = pickupInput.value.trim();
+        destination = destInput.value.trim();
+      } else {
+        if (driverRouteBox) driverRouteBox.style.display = "none";
+        if (selfDriveBox) selfDriveBox.style.display = "";
+        if (pickupInput) pickupInput.required = false;
+        if (destInput) destInput.required = false;
+
+        const isDelivery = deliveryMode === "Antar-jemput";
+        if (selfDeliveryFields) selfDeliveryFields.style.display = isDelivery ? "block" : "none";
+        if (selfPointSel) selfPointSel.required = isDelivery;
+        if (selfZoneSel) selfZoneSel.required = isDelivery;
+
+        const ptVal = selfPointSel ? selfPointSel.value : "";
+        const isHotel = isDelivery && ptVal === "Hotel";
+        if (selfHotelWrap) selfHotelWrap.style.display = isHotel ? "" : "none";
+        if (selfRoomWrap) selfRoomWrap.style.display = isHotel ? "" : "none";
+        if (selfHotelInput) selfHotelInput.required = isHotel;
+
+        if (isDelivery) {
+          const zOpt = selfZoneSel?.options[selfZoneSel.selectedIndex];
+          selfZone = zOpt ? zOpt.value : "";
+          deliveryFee = zOpt ? (Number(zOpt.dataset.fee) || 0) : 0;
+          selfHotel = selfHotelInput ? selfHotelInput.value.trim() : "";
+          selfRoom = selfRoomInput ? selfRoomInput.value.trim() : "";
+          selfAddress = selfAddrInput ? selfAddrInput.value.trim() : "";
+
+          pickupLocation = [
+            ptVal,
+            selfZone ? `(${selfZone})` : "",
+            selfHotel ? `Hotel ${selfHotel}${selfRoom ? " Kamar " + selfRoom : ""}` : "",
+            selfAddress
+          ].filter(Boolean).join(" - ");
+        } else {
+          pickupLocation = "Ambil di Kantor ngalamtrans";
+        }
+        destination = "Lepas Kunci (" + transmission + ")";
+      }
 
       const pLat = Number(card.dataset.pickupLat) || null;
       const pLng = Number(card.dataset.pickupLng) || null;
-      const dLat = Number(card.dataset.dropoffLat) || null;
-      const dLng = Number(card.dataset.dropoffLng) || null;
+      const dLat = withDriver ? (Number(card.dataset.dropoffLat) || null) : null;
+      const dLng = withDriver ? (Number(card.dataset.dropoffLng) || null) : null;
       const pickupMapsUrl = (pLat && pLng) ? buildMapsLink(pLat, pLng) : "";
-      const dropoffMapsUrl = (dLat && dLng) ? buildMapsLink(dLat, dLng) : "";
+      const dropoffMapsUrl = (withDriver && dLat && dLng) ? buildMapsLink(dLat, dLng) : "";
 
-      const destZone = detectDestZone(destination, dLat, dLng);
+      const destZone = withDriver ? detectDestZone(destination, dLat, dLng) : "kota";
       const days = calcDays(pickupDate, returnDate);
       const feePerDay = DRIVER_FEES[destZone] || DRIVER_FEES.kota;
       const driverSurcharge = (withDriver && driverOnly) ? getDriverSurcharge({ name: vehicle, catId, driverOnly }) : 0;
 
-      let subtotal = dailyPrice * days;
+      let subtotal = (dailyPrice * days) + deliveryFee;
       let driverCost = 0;
       let overnightNights = 0;
       let driverOvernight = 0;
@@ -1117,6 +1268,13 @@
         driverOnly,
         withDriver,
         serviceMode,
+        transmission: withDriver ? "" : transmission,
+        delivery: withDriver ? "Antar-jemput" : deliveryMode,
+        deliveryFee,
+        zone: selfZone,
+        hotelName: selfHotel,
+        roomNumber: selfRoom,
+        address: selfAddress,
         destZone,
         pickupDate,
         returnDate,
@@ -1125,7 +1283,7 @@
         pickupLocation,
         destination,
         pickupCoords: (pLat && pLng) ? { lat: pLat, lng: pLng } : null,
-        dropoffCoords: (dLat && dLng) ? { lat: dLat, lng: dLng } : null,
+        dropoffCoords: (withDriver && dLat && dLng) ? { lat: dLat, lng: dLng } : null,
         pickupMapsUrl,
         dropoffMapsUrl,
         driverSurcharge,
@@ -1141,7 +1299,6 @@
         fuelCost,
         subtotal
       };
-    }
 
     function recalculateAll() {
       const cards = document.querySelectorAll(".unit-card");
@@ -1160,12 +1317,12 @@
         }
 
         const modeText = !u.withDriver
-          ? "Lepas Kunci"
+          ? `Lepas Kunci (${u.transmission}) · ${u.delivery}`
           : (u.serviceMode === "allin" ? "All-In" : "Dengan Supir");
         const zoneText = u.withDriver ? ` · Zona: ${u.destZone === "jatim" ? "Jatim" : "Kota"}` : "";
         const overnightText = u.driverOvernight > 0 ? ` · Inap: ${formatRp(u.driverOvernight)}` : "";
-        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}${zoneText}${overnightText}`;
-        card.querySelector(".u-subtotal").textContent = formatRp(u.subtotal);
+        const deliveryFeeText = (!u.withDriver && u.deliveryFee > 0) ? ` · Antar: ${formatRp(u.deliveryFee)}` : "";
+        card.querySelector(".u-meta").textContent = `Durasi: ${u.days} hari · ${modeText}${zoneText}${overnightText}${deliveryFeeText}`;
         grandTotal += u.subtotal;
       });
 
